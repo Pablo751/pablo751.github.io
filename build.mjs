@@ -8,7 +8,7 @@ const L = (en, es) => ({ en, es });
 const ui = {
   title: L('Juan Pablo Casado, AI product builder', 'Juan Pablo Casado, AI product builder'),
   desc: L(
-    'I build AI products end to end and measure them before I trust them: Travel Smarter, an evidence-bound SEO agent, a factory order platform with vision, and more.',
+    'I build AI products end to end and measure them before I trust them: Travel Smarter, an evidence-bound SEO agent, a factory order platform with vision, an audited chatbot platform, and more.',
     'Construyo productos con IA de principio a fin y los mido antes de fiarme de ellos: Travel Smarter, un agente SEO que solo recomienda con pruebas, una plataforma de pedidos de fábrica con visión artificial y más.'
   ),
   h1: L('I build AI products end to end, and I measure them before I trust them.', 'Construyo productos con IA de principio a fin, y los mido antes de fiarme de ellos.'),
@@ -124,8 +124,8 @@ const projects = [
       L('An enterprise API pilot with per-customer keys, quotas and usage tracking, and an iOS beta on TestFlight.', 'Un piloto de API para empresas con claves por cliente, cuotas y registro de uso, y una beta de iOS en TestFlight.'),
     ],
     decision: L(
-      'The first Smart Advisor was an LLM agent with 16 read-only tools, 11 guards and a grounding check, and I took its evaluation harness from 8/15 to 15/15. It passed, but each new guard existed because the model had found another way to get a number wrong, such as counting card spend as status progress. This advice moves a member\'s money and miles, so I rebuilt the advisor as a guided flow with no model call at runtime: every figure comes from the member\'s own data and the programme rules, and a recommendation only appears when the data supports it.',
-      'El primer Smart Advisor era un agente con LLM: 16 herramientas de solo lectura, 11 controles y una comprobación de evidencia, y llevé su batería de evaluación de 8/15 a 15/15. Aprobaba, pero cada control nuevo existía porque el modelo había encontrado otra forma de equivocarse con una cifra, como contar el gasto con tarjeta como progreso de estatus. Este consejo mueve el dinero y las millas de un socio, así que rehíce el asesor como un recorrido guiado sin llamada al modelo: cada cifra sale de los datos del socio y de las reglas del programa, y una recomendación solo aparece cuando los datos la respaldan.'),
+      'The first Smart Advisor was an LLM agent with 16 read-only tools, 11 guards and a grounding check, and I took its evaluation harness from 8/15 to 15/15. In production that was not enough. Some answers were still only partly correct, slow turns retried until they timed out, quality varied in ways that were hard to debug, and it did not move any KPI. So I rebuilt the advisor as a guided flow with no model call at runtime: every figure comes from the member\'s own data and the programme rules, and a recommendation only appears when the data supports it.',
+      'El primer Smart Advisor era un agente con LLM: 16 herramientas de solo lectura, 11 controles y una comprobación de evidencia, y llevé su batería de evaluación de 8/15 a 15/15. En producción no bastó. Algunas respuestas seguían siendo correctas solo en parte, los turnos lentos reintentaban hasta agotar el tiempo, la calidad variaba de formas difíciles de depurar y no movió ningún KPI. Así que rehíce el asesor como un recorrido guiado sin llamada al modelo: cada cifra sale de los datos del socio y de las reglas del programa, y una recomendación solo aparece cuando los datos la respaldan.'),
     result: [
       L('145 paying subscribers on a $99 annual plan and nearly 2,000 registered users.', '145 suscriptores de pago en un plan anual de 99 $ y cerca de 2.000 usuarios registrados.'),
       L('The guided advisor passes a battery of 46 test personas and 607,771 states with zero findings.', 'El asesor guiado supera una batería de 46 perfiles de prueba y 607.771 estados sin ningún hallazgo.'),
@@ -147,7 +147,7 @@ const projects = [
       'AI tools for SEO tend to invent keywords and traffic numbers. A marketing team needs to know which search opportunities are real, and whether the changes it made actually reached the site.',
       'Las herramientas de IA para SEO tienden a inventar palabras clave y cifras de tráfico. Un equipo de marketing necesita saber qué oportunidades de búsqueda son reales y si los cambios que hizo llegaron de verdad al sitio.'),
     built: [
-      L('A console used in a weekly SEO routine for two brands of a gas distributor in Colombia.', 'Una consola que se usa en una rutina semanal de SEO para dos marcas de un distribuidor de gas en Colombia.'),
+      L('A console that works with any site, WordPress or managed in Git. In weekly use for two brands of a gas distributor in Colombia, and on I2B\'s own website.', 'Una consola que funciona con cualquier sitio, en WordPress o gestionado en Git. En uso semanal para dos marcas de un distribuidor de gas en Colombia, y en la propia web de I2B.'),
       L('Recommendations tied to observed Search Console queries, with the metrics copied from the source.', 'Recomendaciones atadas a consultas observadas en Search Console, con las métricas copiadas del origen.'),
       L('Editing in WordPress staging with checks on the public pages, and a pull request workflow for sites managed in Git.', 'Edición en un WordPress de pruebas con comprobación en las páginas públicas, y un flujo de pull requests para sitios gestionados en Git.'),
       L('A user guide and seven video tutorials, so the team could run it without me.', 'Un manual y siete tutoriales en vídeo, para que el equipo lo usara sin mí.'),
@@ -161,7 +161,8 @@ const projects = [
       L('The sample is small and other changes ran at the same time, so I report it as a direction, not as proof.', 'La muestra es pequeña y hubo otros cambios a la vez, así que lo presento como una dirección, no como una prueba.'),
     ],
     stack: ['FastAPI', 'React', 'PostgreSQL', 'Docker', 'Google Cloud Run', 'WordPress', 'Search Console'],
-    figs: [{ diagram: 'seo', alt: L('Diagram: observed Search Console queries and the site content are the only evidence the AI adviser can use. It returns up to five actions, each with its source, or an empty list when evidence is missing.', 'Diagrama: las consultas observadas en Search Console y el contenido del sitio son la única evidencia que puede usar el asesor. Devuelve hasta cinco acciones, cada una con su fuente, o una lista vacía si faltan pruebas.') }],
+    figs: [{ img: 'seo-console.jpg', w: 1400, h: 546, alt: L('The SEO agent console: an AI-assisted maintenance screen with automatic diagnosis, a WordPress check and a site security review. Client name removed.', 'La consola del agente SEO: una pantalla de mantenimiento asistido por IA con diagnóstico automático, revisión de WordPress y revisión de seguridad. Nombre del cliente retirado.'), cap: L('The console, themed for one client brand. Corrections are prepared for review and are never published on their own.', 'La consola, con el tema de la marca de un cliente. Las correcciones se preparan para revisión y nunca se publican solas.') },
+      { diagram: 'seo', alt: L('Diagram: observed Search Console queries and the site content are the only evidence the AI adviser can use. It returns up to five actions, each with its source, or an empty list when evidence is missing.', 'Diagrama: las consultas observadas en Search Console y el contenido del sitio son la única evidencia que puede usar el asesor. Devuelve hasta cinco acciones, cada una con su fuente, o una lista vacía si faltan pruebas.') }],
   },
   {
     id: 'master-processor', name: 'Master Processor',
@@ -189,6 +190,31 @@ const projects = [
       { diagram: 'mp', alt: L('Diagram: Amazon, eBay, Shopify and Temu feed the Master Processor, which produces production files, barcodes, tracking and the label matcher.', 'Diagrama: Amazon, eBay, Shopify y Temu alimentan el Master Processor, que genera archivos de fábrica, códigos de barras, seguimiento y el emparejador de etiquetas.') },
       { diagram: 'labels', alt: L('Chart: hybrid OCR matched 35 of 76 orders, the vision model 52 of 76, and vision in daily use today matches 100%.', 'Gráfico: el OCR híbrido emparejó 35 de 76 pedidos, el modelo de visión 52 de 76, y la visión en uso diario hoy empareja el 100 %.'), cap: L('Orders matched to their shipping label. The first two bars are the same courier batch.', 'Pedidos emparejados con su etiqueta de envío. Las dos primeras barras son la misma tanda del transportista.') },
     ],
+  },
+  {
+    id: 'conversawith', name: 'Conversawith',
+    tag: L('A chatbot platform where no answer is shown until it passes an audit', 'Una plataforma de chatbots donde ninguna respuesta se muestra sin pasar una auditoría'),
+    role: L('Lead engineer for Brightlily AI, Dubai', 'Responsable técnico para Brightlily AI, Dubái'),
+    problem: L(
+      'Small businesses cannot answer customers around the clock, and a chatbot that makes up a price or a service is worse than no chatbot. Conversawith gives each business a website assistant that answers from its own content.',
+      'Las pymes no pueden atender a sus clientes a todas horas, y un chatbot que se inventa un precio o un servicio es peor que no tener ninguno. Conversawith da a cada negocio un asistente web que responde con su propio contenido.'),
+    built: [
+      L('Real-time web chat with retrieval scoped to each business, so one business never sees another\'s knowledge.', 'Chat web en tiempo real con recuperación acotada a cada negocio, para que ninguno vea el conocimiento de otro.'),
+      L('A media library that captions and tags images and video, and suggests the right one during a conversation.', 'Una biblioteca de medios que describe y etiqueta imágenes y vídeo, y sugiere el adecuado durante la conversación.'),
+      L('Contact forms, appointment requests and NPS surveys, managed from an admin console, with optional HubSpot sync.', 'Formularios de contacto, solicitudes de cita y encuestas NPS, gestionados desde una consola de administración, con sincronización opcional con HubSpot.'),
+      L('Moved hosting from Google Cloud Run to Railway, with Playwright, Vitest and pytest suites guarding each release.', 'Pasé el alojamiento de Google Cloud Run a Railway, con baterías de Playwright, Vitest y pytest vigilando cada entrega.'),
+    ],
+    decision: L(
+      'We reproduced replies that listed services a business did not offer. I made every generated draft private until it passes an audit: a second model call checks it against the retrieved sources, the server confirms the quoted passages exist, and a rejected draft gets one private correction and a second audit. The audit added waiting time, so I isolated it and tested a faster auditor: median audit time fell from 6.38 to 2.37 seconds, with both passing 30 of 30 cases.',
+      'Reprodujimos respuestas que ofrecían servicios que el negocio no tenía. Hice que cada borrador generado sea privado hasta pasar una auditoría: una segunda llamada al modelo lo contrasta con las fuentes recuperadas, el servidor confirma que los pasajes citados existen, y un borrador rechazado tiene una corrección privada y una segunda auditoría. La auditoría añadía espera, así que la aislé y probé un auditor más rápido: la mediana bajó de 6,38 a 2,37 segundos, con ambos aprobando 30 de 30 casos.'),
+    result: [
+      L('Live at conversawith.ai.', 'En vivo en conversawith.ai.'),
+      L('The correction flow passed 11 of 11 cases in its full test.', 'El flujo de corrección aprobó 11 de 11 casos en su prueba completa.'),
+      L('1,470 backend tests passing at the last release.', '1.470 pruebas de servidor aprobadas en la última entrega.'),
+    ],
+    stack: ['Python', 'FastAPI', 'React', 'TypeScript', 'Firebase', 'Railway'],
+    link: ['https://conversawith.ai', L('Visit conversawith.ai', 'Ver conversawith.ai')],
+    figs: [{ img: 'conversawith-hero.jpg', w: 800, h: 500, alt: L('Conversawith home page: an AI agent for a business website.', 'Portada de Conversawith: un agente de IA para la web de un negocio.') }],
   },
   {
     id: 'bella', name: 'Bella',
@@ -232,7 +258,8 @@ const projects = [
     ],
     stack: ['Astro', 'TypeScript', 'NestJS', 'Bitbucket Pipelines', 'AWS ECS'],
     link: ['https://www.i2btech.com', L('Visit i2btech.com', 'Ver i2btech.com')],
-    figs: [{ diagram: 'i2b', alt: L('Diagram: each legacy URL from the old site was either recovered as an article, redirected to the closest page, or documented as a gap, before the new Astro and NestJS site went live.', 'Diagrama: cada URL de la web antigua se recuperó como artículo, se redirigió a la página más afín o se documentó como hueco, antes de publicar la web nueva en Astro y NestJS.') }],
+    figs: [{ img: 'i2b-home.jpg', w: 1300, h: 825, alt: L('Home page of i2btech.com: artificial intelligence applied to business results.', 'Portada de i2btech.com: inteligencia artificial aplicada a resultados de negocio.') },
+      { diagram: 'i2b', alt: L('Diagram: each legacy URL from the old site was either recovered as an article, redirected to the closest page, or documented as a gap, before the new Astro and NestJS site went live.', 'Diagrama: cada URL de la web antigua se recuperó como artículo, se redirigió a la página más afín o se documentó como hueco, antes de publicar la web nueva en Astro y NestJS.') }],
   },
 ];
 
