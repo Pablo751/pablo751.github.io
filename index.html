@@ -3,103 +3,94 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Juan Pablo Casado, product engineer</title>
-<meta name="description" content="Product engineer who builds whole products with AI: Travel Smarter, Conversawith, Bella, a multi-channel order processor and an AI SEO assistant.">
+<title>Juan Pablo Casado, AI product builder</title>
+<meta name="description" content="I build AI products end to end and measure them before I trust them: Travel Smarter, an evidence-bound SEO agent, a factory order platform with vision, and more.">
+<link rel="canonical" href="https://pablo751.github.io/">
+<link rel="alternate" hreflang="en" href="https://pablo751.github.io/">
+<link rel="alternate" hreflang="es" href="https://pablo751.github.io/es/">
+<meta property="og:title" content="Juan Pablo Casado, AI product builder">
+<meta property="og:description" content="I build AI products end to end and measure them before I trust them: Travel Smarter, an evidence-bound SEO agent, a factory order platform with vision, and more.">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --paper: #F5F6F8;
-    --ink: #16192A;
-    --cobalt: #2340B5;
-    --slate: #59627A;
-    --rule: #D5D9E2;
-    --tile: #E6EAF5;
-    --display: "Bricolage Grotesque", system-ui, sans-serif;
-    --text: "Source Serif 4", Georgia, serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --paper: #12141F; --ink: #E9EBF2; --cobalt: #8EA3F5; --slate: #9AA2B8; --rule: #2B3043; --tile: #1C2133; }
-  }
+  :root { --paper:#F5F6F8; --ink:#16192A; --cobalt:#2340B5; --slate:#59627A; --rule:#D5D9E2; --tile:#E6EAF5;
+    --display:"Bricolage Grotesque",system-ui,sans-serif; --text:"Source Serif 4",Georgia,serif; }
+  @media (prefers-color-scheme: dark) { :root { --paper:#12141F; --ink:#E9EBF2; --cobalt:#8EA3F5; --slate:#9AA2B8; --rule:#2B3043; --tile:#1C2133; } }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--text); font-size: 1.1rem; line-height: 1.6; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--text); font-size:1.08rem; line-height:1.6; }
   a { color: inherit; }
-  a:focus-visible, button:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-
-  /* Top bar */
-  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 28px 0; flex-wrap: wrap; }
-  .top .name { font-family: var(--display); font-weight: 600; font-size: 1.05rem; text-decoration: none; }
-  .top nav { display: flex; gap: 22px; font-family: var(--display); font-size: .98rem; }
-  .top nav a { text-decoration: none; color: var(--slate); }
-  .top nav a:hover { color: var(--cobalt); }
-
-  /* Intro */
-  .intro { padding: 56px 0 28px; max-width: 760px; }
-  .intro h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2.3rem, 5.4vw, 4.1rem); line-height: 1.02; letter-spacing: -0.02em; margin: 0 0 24px; }
-  .intro p { font-size: 1.2rem; color: var(--slate); margin: 0; max-width: 62ch; }
-
-  /* The index: the memorable element */
-  .index { list-style: none; margin: 40px 0 0; padding: 0; border-top: 2px solid var(--ink); }
-  .index li { border-bottom: 1px solid var(--rule); }
-  .index a { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 8px 24px; padding: 18px 0 16px; text-decoration: none; }
-  .index .p { font-family: var(--display); font-weight: 800; font-size: clamp(2.2rem, 7.4vw, 5.6rem); line-height: .95; letter-spacing: -0.035em; transition: color .2s; }
-  .index .r { font-family: var(--display); font-size: 1rem; color: var(--slate); text-align: right; max-width: 30ch; }
-  .index a:hover .p, .index a:focus-visible .p { color: var(--cobalt); }
-
-  /* Cases */
-  .case { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; padding: 96px 0 24px; align-items: start; scroll-margin-top: 16px; }
-  .case h2 { font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 4vw, 2.9rem); letter-spacing: -0.02em; line-height: 1.02; margin: 0 0 6px; }
-  .case .role { font-family: var(--display); color: var(--cobalt); font-size: 1rem; margin: 0 0 22px; }
-  .case p { margin: 0 0 16px; }
-  .case ul { margin: 0 0 20px; padding-left: 1.1em; }
-  .case li { margin-bottom: 8px; }
-  .stack { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
-  .stack li { font-family: var(--display); font-size: .86rem; background: var(--tile); border-radius: 4px; padding: 3px 9px; margin: 0; }
-  .case .visit { font-family: var(--display); display: inline-block; margin-top: 18px; color: var(--cobalt); font-weight: 600; }
-  .case .text { position: sticky; top: 24px; }
-  figure { margin: 0; }
-  figure img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--rule); }
-  figcaption { font-size: .92rem; color: var(--slate); margin-top: 10px; }
-  .figs { display: grid; gap: 22px; }
-
-  /* Diagrams */
-  .diagram { background: var(--tile); border-radius: 10px; padding: 22px; }
-  .diagram svg { width: 100%; height: auto; display: block; }
-  .diagram text { font-family: "Bricolage Grotesque", sans-serif; fill: var(--ink); }
-  .diagram .muted { fill: var(--slate); }
-  .diagram .box { fill: var(--paper); stroke: var(--rule); stroke-width: 1.5; }
-  .diagram .core { fill: var(--cobalt); }
-  .diagram .core-t { fill: var(--paper); font-weight: 600; }
-  .diagram .line { stroke: var(--slate); stroke-width: 1.5; fill: none; }
-
-  /* Way of working + background */
-  .section { padding: 110px 0 20px; }
-  .section h2 { font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 4vw, 2.9rem); letter-spacing: -0.02em; margin: 0 0 32px; max-width: 18ch; line-height: 1.02; }
-  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
-  .cols h3 { font-family: var(--display); font-size: 1.2rem; margin: 0 0 8px; }
-  .cols p { margin: 0; color: var(--slate); }
-  .timeline { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
-  .timeline li { display: grid; grid-template-columns: 150px 1fr; gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
-  .timeline .y { font-family: var(--display); color: var(--slate); }
-  .timeline b { font-family: var(--display); font-weight: 600; }
-
-  footer { padding: 120px 0 64px; }
-  footer h2 { font-family: var(--display); font-weight: 800; font-size: clamp(2.2rem, 6vw, 4.4rem); letter-spacing: -0.03em; line-height: 1; margin: 0 0 24px; }
-  footer .links { display: flex; flex-wrap: wrap; gap: 28px; font-family: var(--display); font-size: 1.15rem; }
-  footer .links a { color: var(--cobalt); font-weight: 600; }
-  footer small { display: block; margin-top: 56px; color: var(--slate); font-size: .9rem; }
-
+  a:focus-visible { outline:3px solid var(--cobalt); outline-offset:3px; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 20px; }
+  .top { display:flex; justify-content:space-between; align-items:baseline; gap:12px 16px; padding:24px 0; flex-wrap:wrap; }
+  .top .name { font-family:var(--display); font-weight:600; font-size:1.05rem; text-decoration:none; }
+  .top nav { display:flex; gap:20px; font-family:var(--display); font-size:.98rem; flex-wrap:wrap; }
+  .top nav a { text-decoration:none; color:var(--slate); padding:4px 0; }
+  .top nav a:hover { color:var(--cobalt); }
+  .intro { padding:48px 0 24px; max-width:800px; }
+  .intro h1 { font-family:var(--display); font-weight:800; font-size:clamp(2.1rem,5.2vw,3.9rem); line-height:1.03; letter-spacing:-0.02em; margin:0 0 22px; text-wrap:balance; }
+  .intro p { font-size:1.18rem; color:var(--slate); margin:0; max-width:64ch; }
+  .index { list-style:none; margin:36px 0 0; padding:0; border-top:2px solid var(--ink); }
+  .index li { border-bottom:1px solid var(--rule); }
+  .index a { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); align-items:baseline; gap:6px 24px; padding:16px 0 14px; text-decoration:none; }
+  .index .p { font-family:var(--display); font-weight:800; font-size:clamp(1.7rem,4.6vw,3.1rem); line-height:1; letter-spacing:-0.03em; transition:color .2s; }
+  .index .r { font-family:var(--display); font-size:1rem; color:var(--slate); }
+  .index a:hover .p, .index a:focus-visible .p { color:var(--cobalt); }
+  .case { display:grid; grid-template-columns:minmax(0,6fr) minmax(0,5fr); gap:48px; padding:88px 0 16px; align-items:start; scroll-margin-top:12px; }
+  .case h2 { font-family:var(--display); font-weight:800; font-size:clamp(1.9rem,4vw,2.8rem); letter-spacing:-0.02em; line-height:1.02; margin:0 0 6px; }
+  .case .role { font-family:var(--display); color:var(--cobalt); font-size:1rem; margin:0 0 20px; }
+  .case h3 { font-family:var(--display); font-size:.8rem; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--slate); margin:22px 0 6px; }
+  .case p { margin:0 0 10px; }
+  .case ul { margin:0; padding-left:1.1em; }
+  .case li { margin-bottom:6px; }
+  .decision { border-left:3px solid var(--cobalt); padding:2px 0 2px 16px; }
+  .result li { font-weight:600; }
+  .result li.note { font-weight:400; color:var(--slate); }
+  .case ul.stack, .stack { display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 0; padding:0; list-style:none; }
+  .stack li { font-family:var(--display); font-size:.86rem; background:var(--tile); border-radius:4px; padding:3px 9px; margin:0; }
+  .visit { font-family:var(--display); display:inline-block; margin-top:18px; color:var(--cobalt); font-weight:600; }
+  .figs { display:grid; gap:20px; position:sticky; top:20px; }
+  figure { margin:0; }
+  figure img { width:100%; height:auto; display:block; border-radius:10px; border:1px solid var(--rule); }
+  figcaption { font-size:.92rem; color:var(--slate); margin-top:8px; }
+  .diagram { background:var(--tile); border-radius:10px; padding:20px; }
+  @media (max-width: 520px) { .diagram { padding:10px; } }
+  .diagram svg { width:100%; height:auto; display:block; }
+  .diagram text { font-family:"Bricolage Grotesque",system-ui,sans-serif; fill:var(--ink); }
+  .diagram .muted { fill:var(--slate); }
+  .diagram .box { fill:var(--paper); stroke:var(--rule); stroke-width:1.5; }
+  .diagram .core { fill:var(--cobalt); }
+  .diagram .core-t { fill:var(--paper); font-weight:600; }
+  .diagram .bar-muted { fill:var(--slate); opacity:.55; }
+  .diagram .line { stroke:var(--slate); stroke-width:1.5; fill:none; }
+  .section { padding:96px 0 16px; }
+  .section > h2 { font-family:var(--display); font-weight:800; font-size:clamp(1.9rem,4vw,2.8rem); letter-spacing:-0.02em; margin:0 0 28px; line-height:1.02; }
+  .exp { display:grid; grid-template-columns:minmax(0,6fr) minmax(0,5fr); gap:48px; align-items:start; }
+  .exp h3 { font-family:var(--display); font-size:1.5rem; margin:0 0 4px; }
+  .exp .role { font-family:var(--display); color:var(--cobalt); font-size:1rem; margin:0 0 14px; }
+  .cols { display:grid; grid-template-columns:repeat(3,1fr); gap:36px; }
+  .cols h3 { font-family:var(--display); font-size:1.2rem; margin:0 0 8px; }
+  .cols p { margin:0; color:var(--slate); }
+  .timeline { list-style:none; margin:0; padding:0; border-top:1px solid var(--rule); }
+  .timeline li { display:grid; grid-template-columns:150px 1fr; gap:24px; padding:14px 0; border-bottom:1px solid var(--rule); }
+  .timeline .y { font-family:var(--display); color:var(--slate); }
+  .timeline b { font-family:var(--display); font-weight:600; }
+  footer { padding:104px 0 56px; }
+  footer h2 { font-family:var(--display); font-weight:800; font-size:clamp(2rem,6vw,4.2rem); letter-spacing:-0.03em; line-height:1; margin:0 0 24px; text-wrap:balance; }
+  footer .links { display:flex; flex-wrap:wrap; gap:12px 28px; font-family:var(--display); font-size:1.1rem; }
+  footer .links a { color:var(--cobalt); font-weight:600; overflow-wrap:anywhere; }
+  footer small { display:block; margin-top:48px; color:var(--slate); font-size:.9rem; }
   @media (max-width: 860px) {
-    .case { grid-template-columns: 1fr; gap: 28px; padding-top: 72px; }
-    .case .text { position: static; }
-    .cols { grid-template-columns: 1fr; gap: 28px; }
-    .index a { grid-template-columns: 1fr; }
-    .index .r { text-align: left; }
-    .timeline li { grid-template-columns: 1fr; gap: 2px; }
+    .case, .exp { grid-template-columns:1fr; gap:24px; }
+    .case { padding-top:64px; }
+    .figs { position:static; }
+    .cols { grid-template-columns:1fr; gap:24px; }
+    .index a { grid-template-columns:1fr; }
+    .timeline li { grid-template-columns:1fr; gap:2px; }
+    .section { padding-top:72px; }
   }
 </style>
 </head>
@@ -111,151 +102,137 @@
       <a href="mailto:jpcasadob@gmail.com">Email</a>
       <a href="https://www.linkedin.com/in/juan-pablo-casado">LinkedIn</a>
       <a href="Juan_Pablo_Casado_CV.pdf">CV</a>
+      <a href="es/" lang="es" hreflang="es">Español</a>
     </nav>
   </header>
 
   <section class="intro">
-    <h1>I build whole products, from the first commit to paying users.</h1>
-    <p>Product engineer working with AI at the core of how I build. I studied journalism and literature, spent years in marketing engineering, and now design, code and ship the full stack: web, backend, mobile and AI. Based in Sevilla, working remotely since 2018.</p>
+    <h1>I build AI products end to end, and I measure them before I trust them.</h1>
+    <p>I am the CTO and founding engineer of Travel Smarter and I build AI products for clients in the UK, Dubai and Chile. I work across product, engineering and applied AI: I decide what to build, build it, put it in front of users and check that it works. Based in Sevilla, working remotely since 2018.</p>
   </section>
 
   <ol class="index" aria-label="Selected work">
-    <li><a href="#travel-smarter"><span class="p">Travel Smarter</span><span class="r">CTO and founding engineer, live product with paying users</span></a></li>
-    <li><a href="#conversawith"><span class="p">Conversawith</span><span class="r">Multi-tenant AI chatbot platform for small businesses</span></a></li>
-    <li><a href="#bella"><span class="p">Bella</span><span class="r">AI guide for aesthetic treatments in Peru</span></a></li>
-    <li><a href="#master-processor"><span class="p">Master Processor</span><span class="r">Orders, listings and stock across four marketplaces</span></a></li>
-    <li><a href="#seo-assistant"><span class="p">SEO Assistant</span><span class="r">AI that recommends only from real evidence</span></a></li>
+    <li><a href="#travel-smarter"><span class="p">Travel Smarter</span><span class="r">A live product with paying subscribers, and an AI advisor I rebuilt without the model</span></a></li>
+    <li><a href="#seo-agent"><span class="p">SEO agent</span><span class="r">An AI adviser that is allowed to return nothing</span></a></li>
+    <li><a href="#master-processor"><span class="p">Master Processor</span><span class="r">Four sales channels, one factory process, and vision on the packing floor</span></a></li>
+    <li><a href="#bella"><span class="p">Bella</span><span class="r">A health-adjacent assistant that explains and does not diagnose</span></a></li>
+    <li><a href="#i2b-website"><span class="p">I2B website</span><span class="r">A rebuild that kept what people still found through search</span></a></li>
   </ol>
 
   <article class="case" id="travel-smarter">
     <div class="text">
       <h2>Travel Smarter</h2>
-      <p class="role">CTO and founding engineer, June 2025 to now</p>
-      <p>Frequent flyers lose status and points because airline loyalty rules are scattered and opaque. Travel Smarter tracks elite status, compares programmes and calculates what every flight earns.</p>
-      <ul>
-        <li>Built about 99% of the product: architecture, frontend, backend, data model and integrations.</li>
-        <li>Launched in January 2026. Over 2,000 users, 150 paying subscribers, and the platform behind roughly $150k in investment.</li>
-        <li>Flight search on Duffel and Amadeus, Stripe subscriptions, a public versioned API, an AI module and interactive maps.</li>
-        <li>Split the Next.js monolith into a separate frontend and NestJS backend; now shipping the iOS app in React Native.</li>
-        <li>Staging and production pipelines with type checks, unit and end-to-end tests, secret scanning and static analysis.</li>
-      </ul>
-      <ul class="stack" aria-label="Stack"><li>Next.js</li><li>TypeScript</li><li>NestJS</li><li>Supabase</li><li>Stripe</li><li>React Native</li><li>Vercel</li></ul>
+      <p class="role">CTO and founding engineer, 2025 to now</p>
+      <h3>The problem</h3>
+      <p>Frequent flyers lose status and points because airline loyalty rules are scattered and hard to read. Travel Smarter tracks status and points, compares programmes and calculates what each flight earns.</p>
+      <h3>What I built</h3>
+      <ul><li>Nearly the entire product: I wrote 94% of the frontend and backend code that is in production.</li><li>Loyalty calculations, flight search, Stripe subscriptions and the Smart Advisor.</li><li>Split the Next.js monolith into a web app and a NestJS API in 40 days, with 179 of 179 API contracts verified before switching traffic.</li><li>An enterprise API pilot with per-customer keys, quotas and usage tracking, and an iOS beta on TestFlight.</li></ul>
+      <h3>A decision that mattered</h3>
+      <p class="decision">The first Smart Advisor was an LLM agent with 16 read-only tools, 11 guards and a grounding check, and I took its evaluation harness from 8/15 to 15/15. It passed, but each new guard existed because the model had found another way to get a number wrong, such as counting card spend as status progress. This advice moves a member's money and miles, so I rebuilt the advisor as a guided flow with no model call at runtime: every figure comes from the member's own data and the programme rules, and a recommendation only appears when the data supports it.</p>
+      <h3>Result</h3>
+      <ul class="result"><li>145 paying subscribers on a $99 annual plan and nearly 2,000 registered users.</li><li>The guided advisor passes a battery of 46 test personas and 607,771 states with zero findings.</li><li class="note">Early signal after the change: bounce rate down 20% and sessions 30 seconds longer. Not an A/B test.</li><li>Selected for Plug and Play Travel and Hospitality, Batch 22.</li></ul>
+      <h3>Stack</h3>
+      <ul class="stack"><li>Next.js</li><li>TypeScript</li><li>NestJS</li><li>Supabase</li><li>Stripe</li><li>React Native</li><li>Vercel</li><li>Railway</li></ul>
       <a class="visit" href="https://travel-smarter.com">Visit travel-smarter.com</a>
     </div>
-    <div class="figs">
-      <figure><img src="img/travelsmarter-hero.jpg" alt="Travel Smarter home page: the smartest way to earn airline status and maximise points for free flights" width="800" height="500" loading="lazy"><figcaption>Selected for Plug and Play Travel and Hospitality, Batch 22.</figcaption></figure>
-    </div>
+    <div class="figs"><figure><img src="img/advisor-v1.jpg" alt="Diagram of the first Smart Advisor: scope filter, model router, tool-calling agent, deterministic guards, grounding check and streamed response, with evaluation alongside." width="1000" height="1250" loading="lazy" decoding="async"><figcaption>Version 1: an LLM agent kept honest by tools, guards and a grounding check.</figcaption></figure><figure><img src="img/advisor-v2.jpg" alt="The guided Smart Advisor: a status forecast built from the member's own data, with recommendations that only appear when the data supports them." width="1000" height="1250" loading="lazy" decoding="async"><figcaption>Version 2: no model at runtime. Each message is a template filled with verified numbers.</figcaption></figure></div>
   </article>
 
-  <article class="case" id="conversawith">
+  <article class="case" id="seo-agent">
     <div class="text">
-      <h2>Conversawith</h2>
-      <p class="role">Lead engineer for Brightlily AI, Dubai</p>
-      <p>Small businesses cannot answer customers around the clock. Conversawith turns a website into an AI agent trained on its own content, live on the web and WhatsApp in minutes.</p>
-      <ul>
-        <li>Real-time chat over WebSockets with a FastAPI backend, orchestrating OpenAI, Anthropic and Gemini models.</li>
-        <li>Retrieval scoped to each customer, so one business never sees another business's knowledge.</li>
-        <li>An AI media engine that tags, captions and embeds images and video, then suggests the right one inside a conversation.</li>
-        <li>Lead capture, appointment booking, NPS surveys and HubSpot sync, managed from an admin console.</li>
-        <li>Migrated the platform to Google Cloud Run and Firebase, with Playwright, Vitest and pytest suites.</li>
-      </ul>
-      <ul class="stack" aria-label="Stack"><li>Python</li><li>FastAPI</li><li>LangChain</li><li>React</li><li>Firebase</li><li>Cloud Run</li></ul>
-      <a class="visit" href="https://conversawith.ai">Visit conversawith.ai</a>
+      <h2>SEO agent</h2>
+      <p class="role">Product engineer for I2B Technologies, Chile</p>
+      <h3>The problem</h3>
+      <p>AI tools for SEO tend to invent keywords and traffic numbers. A marketing team needs to know which search opportunities are real, and whether the changes it made actually reached the site.</p>
+      <h3>What I built</h3>
+      <ul><li>A console used in a weekly SEO routine for two brands of a gas distributor in Colombia.</li><li>Recommendations tied to observed Search Console queries, with the metrics copied from the source.</li><li>Editing in WordPress staging with checks on the public pages, and a pull request workflow for sites managed in Git.</li><li>A user guide and seven video tutorials, so the team could run it without me.</li></ul>
+      <h3>A decision that mattered</h3>
+      <p class="decision">I designed the adviser so it can return an empty list. The model may only pick from evidence the backend hands it, by ID: up to five recommendations from 25 observed candidates, and the backend rejects any reference it did not issue. New keyword ideas are shown apart, as hypotheses to validate. A team stops trusting a tool the first time it finds an invented number, so abstaining had to be a feature.</p>
+      <h3>Result</h3>
+      <ul class="result"><li>On five articles the team updated, impressions went from 848 to 2,994 and clicks from 6 to 27 across two 14-day windows.</li><li>Optimised content pages rose 124% to 164% in clicks, 28 days against the previous 28.</li><li class="note">The sample is small and other changes ran at the same time, so I report it as a direction, not as proof.</li></ul>
+      <h3>Stack</h3>
+      <ul class="stack"><li>FastAPI</li><li>React</li><li>PostgreSQL</li><li>Docker</li><li>Google Cloud Run</li><li>WordPress</li><li>Search Console</li></ul>
+      
     </div>
-    <figure><img src="img/conversawith-hero.jpg" alt="Conversawith home page: your website answers questions, now it can handle them too" width="800" height="503" loading="lazy"></figure>
-  </article>
-
-  <article class="case" id="bella">
-    <div class="text">
-      <h2>Bella</h2>
-      <p class="role">Lead engineer for Brightlily AI, Dubai</p>
-      <p>People researching aesthetic treatments find marketing, not answers. Bella is a Spanish-first assistant that explains treatments clearly and helps people find clinics in Peru, without diagnosing.</p>
-      <ul>
-        <li>Chat with Claude, grounded on a verified knowledge store and adjusted to each user's profile.</li>
-        <li>Passwordless email sign-in, onboarding quiz, treatment catalogue and clinic directory.</li>
-        <li>A portal for clinics to manage leads, their chatbot and campaigns, plus an audited admin area.</li>
-        <li>Runs on Cloudflare Workers with a D1 database.</li>
-      </ul>
-      <ul class="stack" aria-label="Stack"><li>Next.js</li><li>Cloudflare Workers</li><li>D1</li><li>Drizzle</li><li>Claude</li></ul>
-      <a class="visit" href="https://beta.bella.pe">Visit beta.bella.pe</a>
-    </div>
-    <figure><img src="img/bella-hero.jpg" alt="Bella home page in Spanish: the answer you were looking for about your treatment" width="800" height="500" loading="lazy"></figure>
+    <div class="figs"><figure><div class="diagram" role="img" aria-label="Diagram: observed Search Console queries and the site content are the only evidence the AI adviser can use. It returns up to five actions, each with its source, or an empty list when evidence is missing."><svg viewBox="0 0 560 300" aria-hidden="true"><g font-size="14"><rect class="box" x="10" y="40" width="170" height="56" rx="8"/><text x="95" y="66" text-anchor="middle">Search Console</text><text class="muted" x="95" y="85" text-anchor="middle" font-size="12">observed queries</text><rect class="box" x="10" y="200" width="170" height="56" rx="8"/><text x="95" y="226" text-anchor="middle">Site content</text><text class="muted" x="95" y="245" text-anchor="middle" font-size="12">pages and offer</text><path class="line" d="M180 68 C 215 68, 215 148, 240 148 M180 228 C 215 228, 215 148, 240 148"/><rect class="core" x="240" y="98" width="140" height="100" rx="12"/><text class="core-t" x="310" y="143" text-anchor="middle" font-size="16">AI adviser</text><text class="core-t" x="310" y="163" text-anchor="middle" font-size="13">evidence IDs only</text><path class="line" d="M380 148 C 392 148, 392 78, 402 78 M380 148 C 392 148, 392 222, 402 222"/><rect class="box" x="402" y="44" width="154" height="68" rx="8"/><text x="479" y="76" text-anchor="middle">Up to 5 actions</text><text class="muted" x="479" y="95" text-anchor="middle" font-size="12">each with its source</text><rect class="box" x="402" y="188" width="154" height="68" rx="8"/><text x="479" y="220" text-anchor="middle">Or an empty list</text><text class="muted" x="479" y="239" text-anchor="middle" font-size="12">when evidence is missing</text></g></svg></div></figure></div>
   </article>
 
   <article class="case" id="master-processor">
     <div class="text">
       <h2>Master Processor</h2>
       <p class="role">Architect and engineer for Scotspeed, UK</p>
-      <p>A car mat manufacturer sells made-to-order mats for thousands of vehicle models on four marketplaces. Every order has to become the right carpet, trim, clips and embroidery on the factory floor, and every listing has to fit the right cars.</p>
-      <ul>
-        <li>My earlier Python system already handled €3M+ a year and 10,000+ orders a month, and saves 3 to 4 hours of manual work every day.</li>
-        <li>The Master Processor brings everything into one platform, connected directly to the Amazon SP-API, eBay, Shopify and Temu APIs.</li>
-        <li>Pulls orders from every store, matches each SKU against a reference database of almost 100,000 Amazon SKUs, generates production files and barcodes, and uploads tracking back to each channel.</li>
-        <li>Manages listings at scale: bulk product uploads to Amazon, bulk image updates with a safe mode and rollback, stock and pricing across channels.</li>
-        <li>Keeps vehicle compatibility right: harvests and repairs K-type data so each mat appears for exactly the cars it fits.</li>
-        <li>Temu runs through a dedicated relay with a static IP, as its API requires, and parcel tracking comes from the courier through Scurri.</li>
-      </ul>
-      <ul class="stack" aria-label="Stack"><li>TypeScript</li><li>NestJS</li><li>Next.js</li><li>MongoDB</li><li>Turborepo</li><li>Amazon SP-API</li><li>eBay API</li><li>Temu API</li></ul>
+      <h3>The problem</h3>
+      <p>A car mat manufacturer sells made-to-order mats on Amazon, eBay, Shopify and Temu. Every order has to become the right carpet, trim, clips and embroidery on the factory floor, and the packing team has to find the right shipping label for each finished mat.</p>
+      <h3>What I built</h3>
+      <ul><li>One platform that pulls orders from the four channels and turns them into production files, barcodes and tracking uploads.</li><li>SKU matching against a reference of 97,510 Amazon SKUs, with separate rules for each channel.</li><li>A label matcher: it reads the courier labels with a vision model, links each one to its order and prints it when a worker scans the barcode.</li><li>Safeguards for bulk catalogue updates, after a routine script reported success while damaging listings.</li></ul>
+      <h3>A decision that mattered</h3>
+      <p class="decision">To cut cost, I tried a hybrid that read labels with local OCR first. On a real courier batch it matched 35 of 76 orders, against 52 of 76 with the vision model. Every unmatched label is a worker searching by hand, which costs more than the model call, so I made vision the default again and worked on the misses from there.</p>
+      <h3>Result</h3>
+      <ul class="result"><li>The label matcher now matches 100% of labels in daily use on the packing floor.</li><li>The operation handles more than €3M in annual sales and more than 10,000 orders a month.</li><li>Saves 3 to 4 hours of manual work every day.</li></ul>
+      <h3>Stack</h3>
+      <ul class="stack"><li>TypeScript</li><li>NestJS</li><li>Next.js</li><li>MongoDB</li><li>OpenAI vision</li><li>Railway</li></ul>
+      
     </div>
-    <div class="diagram" role="img" aria-label="Diagram: Amazon, eBay, Shopify and Temu connect to the Master Processor, which handles SKU matching, K-type compatibility, stock and pricing, and produces production files, bulk listings, stock sync and tracking.">
-      <svg viewBox="0 0 560 360" aria-hidden="true">
-        <g font-size="15">
-          <rect class="box" x="10" y="30" width="130" height="50" rx="8"/><text x="75" y="61" text-anchor="middle">Amazon</text>
-          <rect class="box" x="10" y="110" width="130" height="50" rx="8"/><text x="75" y="141" text-anchor="middle">eBay</text>
-          <rect class="box" x="10" y="190" width="130" height="50" rx="8"/><text x="75" y="221" text-anchor="middle">Shopify</text>
-          <rect class="box" x="10" y="270" width="130" height="50" rx="8"/><text x="75" y="301" text-anchor="middle">Temu</text>
-          <path class="line" d="M140 55 C 180 55, 180 175, 210 175 M140 135 C 180 135, 180 175, 210 175 M140 215 C 180 215, 180 175, 210 175 M140 295 C 180 295, 180 175, 210 175"/>
-          <rect class="core" x="210" y="95" width="160" height="160" rx="12"/>
-          <text class="core-t" x="290" y="138" text-anchor="middle" font-size="17">Master</text>
-          <text class="core-t" x="290" y="158" text-anchor="middle" font-size="17">Processor</text>
-          <text class="core-t" x="290" y="192" text-anchor="middle" font-size="13">SKU matching</text>
-          <text class="core-t" x="290" y="210" text-anchor="middle" font-size="13">K-type compatibility</text>
-          <text class="core-t" x="290" y="228" text-anchor="middle" font-size="13">Stock and pricing</text>
-          <path class="line" d="M370 175 C 400 175, 400 55, 420 55 M370 175 C 400 175, 400 135, 420 135 M370 175 C 400 175, 400 215, 420 215 M370 175 C 400 175, 400 295, 420 295"/>
-          <rect class="box" x="420" y="30" width="130" height="50" rx="8"/><text x="485" y="61" text-anchor="middle">Production files</text>
-          <rect class="box" x="420" y="110" width="130" height="50" rx="8"/><text x="485" y="141" text-anchor="middle">Bulk listings</text>
-          <rect class="box" x="420" y="190" width="130" height="50" rx="8"/><text x="485" y="221" text-anchor="middle">Stock sync</text>
-          <rect class="box" x="420" y="270" width="130" height="50" rx="8"/><text x="485" y="301" text-anchor="middle">Tracking</text>
-        </g>
-      </svg>
-    </div>
+    <div class="figs"><figure><div class="diagram" role="img" aria-label="Diagram: Amazon, eBay, Shopify and Temu feed the Master Processor, which produces production files, barcodes, tracking and the label matcher."><svg viewBox="0 0 560 360" aria-hidden="true"><g font-size="14"><rect class="box" x="10" y="30" width="130" height="50" rx="8"/><text x="75" y="60" text-anchor="middle">Amazon</text><rect class="box" x="10" y="110" width="130" height="50" rx="8"/><text x="75" y="140" text-anchor="middle">eBay</text><rect class="box" x="10" y="190" width="130" height="50" rx="8"/><text x="75" y="220" text-anchor="middle">Shopify</text><rect class="box" x="10" y="270" width="130" height="50" rx="8"/><text x="75" y="300" text-anchor="middle">Temu</text><path class="line" d="M140 55 C 180 55, 180 175, 210 175 M140 135 C 180 135, 180 175, 210 175 M140 215 C 180 215, 180 175, 210 175 M140 295 C 180 295, 180 175, 210 175"/><rect class="core" x="210" y="95" width="160" height="160" rx="12"/><text class="core-t" x="290" y="150" text-anchor="middle" font-size="16">Master Processor</text><text class="core-t" x="290" y="170" text-anchor="middle" font-size="13">SKU matching</text><text class="core-t" x="290" y="190" text-anchor="middle" font-size="13">Factory rules</text><text class="core-t" x="290" y="210" text-anchor="middle" font-size="13">One process, 4 channels</text><path class="line" d="M370 175 C 400 175, 400 55, 412 55 M370 175 C 400 175, 400 135, 412 135 M370 175 C 400 175, 400 215, 412 215 M370 175 C 400 175, 400 295, 412 295"/><rect class="box" x="412" y="30" width="144" height="50" rx="8"/><text x="484" y="60" text-anchor="middle">Production files</text><rect class="box" x="412" y="110" width="144" height="50" rx="8"/><text x="484" y="140" text-anchor="middle">Barcodes</text><rect class="box" x="412" y="190" width="144" height="50" rx="8"/><text x="484" y="220" text-anchor="middle">Tracking</text><rect class="box" x="412" y="270" width="144" height="50" rx="8"/><text x="484" y="300" text-anchor="middle">Label matcher</text></g></svg></div></figure><figure><div class="diagram" role="img" aria-label="Chart: hybrid OCR matched 35 of 76 orders, the vision model 52 of 76, and vision in daily use today matches 100%."><svg viewBox="0 0 560 132" aria-hidden="true"><g font-size="14"><text x="0" y="25" font-size="13">Cheaper hybrid OCR</text><rect class="bar-muted" x="200" y="8" width="115" height="24" rx="4"/><text x="323" y="25" font-size="13">35 of 76</text><text x="0" y="69" font-size="13">Vision model</text><rect class="bar-muted" x="200" y="52" width="171" height="24" rx="4"/><text x="379" y="69" font-size="13">52 of 76</text><text x="0" y="113" font-size="13">Vision, in daily use today</text><rect class="core" x="200" y="96" width="250" height="24" rx="4"/><text x="458" y="113" font-size="13">100%</text></g></svg></div><figcaption>Orders matched to their shipping label. The first two bars are the same courier batch.</figcaption></figure></div>
   </article>
 
-  <article class="case" id="seo-assistant">
+  <article class="case" id="bella">
     <div class="text">
-      <h2>SEO Assistant</h2>
-      <p class="role">Engineer for I2B Technologies, Chile</p>
-      <p>AI tools for SEO love to invent keywords and traffic numbers. This assistant only recommends from evidence it can show: real Search Console queries and real market data.</p>
-      <ul>
-        <li>One console for several brands covering SEO, SEM, content and analytics.</li>
-        <li>Connects Google Search Console, Google Ads, keyword data providers and WordPress.</li>
-        <li>The AI picks from existing evidence and explains the business fit. No evidence means no recommendation.</li>
-        <li>Docker on Google Cloud Run with Cloud SQL and Secret Manager, security scanning in CI.</li>
-      </ul>
-      <ul class="stack" aria-label="Stack"><li>FastAPI</li><li>React</li><li>PostgreSQL</li><li>Cloud Run</li><li>Vertex AI</li></ul>
+      <h2>Bella</h2>
+      <p class="role">Lead engineer for Brightlily AI, Dubai</p>
+      <h3>The problem</h3>
+      <p>People researching aesthetic treatments find marketing, not answers. Bella is a Spanish-first guide for Peru that explains treatments in plain language and helps people find a clinic.</p>
+      <h3>What I built</h3>
+      <ul><li>Turned four mock-ups into a public beta with three journeys: consumer, clinic and admin.</li><li>Passwordless email sign-in, a five-step onboarding questionnaire, private chat history and a clinic directory.</li><li>A portal for clinics to manage leads, their chatbot and campaigns, and an admin area with an audit trail.</li></ul>
+      <h3>A decision that mattered</h3>
+      <p class="decision">Bella talks about treatments on people's faces and bodies, so I drew the line at explaining, never diagnosing. The chat with Claude retrieves up to six reviewed passages per question, and when there is no reviewed source it shows a visible notice instead of answering as if there were one. The directory profiles are labelled as demonstration data until real clinics are onboarded.</p>
+      <h3>Result</h3>
+      <ul class="result"><li>Public beta at beta.bella.pe, with eight demonstration clinic profiles.</li><li>36 of 36 local tests passing at the last review.</li></ul>
+      <h3>Stack</h3>
+      <ul class="stack"><li>Next.js</li><li>Cloudflare Workers</li><li>D1</li><li>Drizzle</li><li>Claude</li></ul>
+      <a class="visit" href="https://beta.bella.pe">Visit beta.bella.pe</a>
     </div>
-    <div class="diagram" role="img" aria-label="Diagram: Search Console queries and market keyword data are the only evidence the AI can use; it ranks and explains recommendations, and every recommendation links back to its evidence.">
-      <svg viewBox="0 0 560 300" aria-hidden="true">
-        <g font-size="15">
-          <rect class="box" x="10" y="40" width="170" height="56" rx="8"/><text x="95" y="66" text-anchor="middle">Search Console</text><text class="muted" x="95" y="85" text-anchor="middle" font-size="12">real queries</text>
-          <rect class="box" x="10" y="200" width="170" height="56" rx="8"/><text x="95" y="226" text-anchor="middle">Market data</text><text class="muted" x="95" y="245" text-anchor="middle" font-size="12">volume, competition</text>
-          <path class="line" d="M180 68 C 215 68, 215 148, 240 148 M180 228 C 215 228, 215 148, 240 148"/>
-          <rect class="core" x="240" y="98" width="140" height="100" rx="12"/>
-          <text class="core-t" x="310" y="142" text-anchor="middle" font-size="17">AI ranking</text>
-          <text class="core-t" x="310" y="164" text-anchor="middle" font-size="13">evidence only</text>
-          <path class="line" d="M380 148 L 410 148"/>
-          <rect class="box" x="410" y="110" width="140" height="76" rx="8"/><text x="480" y="140" text-anchor="middle">Recommendation</text><text class="muted" x="480" y="160" text-anchor="middle" font-size="12">with its sources</text>
-        </g>
-      </svg>
-    </div>
+    <div class="figs"><figure><img src="img/bella-hero.jpg" alt="Bella home page in Spanish: a guide to aesthetic treatments." width="800" height="500" loading="lazy" decoding="async"></figure></div>
   </article>
+
+  <article class="case" id="i2b-website">
+    <div class="text">
+      <h2>I2B website</h2>
+      <p class="role">Product engineer for I2B Technologies, Chile</p>
+      <h3>The problem</h3>
+      <p>I2B needed a new site to explain its AI and automation services and give buyers a clear way to get in touch, without losing the pages that still brought visitors from search.</p>
+      <h3>What I built</h3>
+      <ul><li>Rebuilt the public site in Astro and NestJS: service pages, case studies, a blog and landing pages for search campaigns.</li><li>A blog reader for articles managed through the SEO agent, which also prepares changes to this site as pull requests for review.</li></ul>
+      <h3>A decision that mattered</h3>
+      <p class="decision">I treated the old URLs as users, not as debris. Before launch I went through the legacy routes one by one: recovered the historical articles that still existed, redirected the rest to the closest page, and wrote down the cases where no copy survived. I checked 49 legacy mappings and 53 sitemap URLs before the switch.</p>
+      <h3>Result</h3>
+      <ul class="result"><li>Search Console impressions up 88% and clicks up 46%, last 28 days against the previous 28 (checked 25 November 2026).</li></ul>
+      <h3>Stack</h3>
+      <ul class="stack"><li>Astro</li><li>TypeScript</li><li>NestJS</li><li>Bitbucket Pipelines</li><li>AWS ECS</li></ul>
+      <a class="visit" href="https://www.i2btech.com">Visit i2btech.com</a>
+    </div>
+    <div class="figs"><figure><div class="diagram" role="img" aria-label="Diagram: each legacy URL from the old site was either recovered as an article, redirected to the closest page, or documented as a gap, before the new Astro and NestJS site went live."><svg viewBox="0 0 560 300" aria-hidden="true"><g font-size="14"><rect class="box" x="10" y="112" width="150" height="76" rx="8"/><text x="85" y="148" text-anchor="middle">Old site</text><text class="muted" x="85" y="167" text-anchor="middle" font-size="12">legacy URLs</text><path class="line" d="M160 150 C 185 150, 185 60, 205 60 M160 150 L 205 150 M160 150 C 185 150, 185 240, 205 240"/><rect class="box" x="205" y="30" width="160" height="60" rx="8"/><text x="285" y="58" text-anchor="middle">Article recovered</text><text class="muted" x="285" y="77" text-anchor="middle" font-size="12">same URL keeps working</text><rect class="box" x="205" y="120" width="160" height="60" rx="8"/><text x="285" y="148" text-anchor="middle">Redirect</text><text class="muted" x="285" y="167" text-anchor="middle" font-size="12">to the closest page</text><rect class="box" x="205" y="210" width="160" height="60" rx="8"/><text x="285" y="238" text-anchor="middle">No copy left</text><text class="muted" x="285" y="257" text-anchor="middle" font-size="12">gap written down</text><path class="line" d="M365 60 C 390 60, 390 150, 405 150 M365 150 L 405 150 M365 240 C 390 240, 390 150, 405 150"/><rect class="core" x="405" y="100" width="145" height="100" rx="12"/><text class="core-t" x="477.5" y="135" text-anchor="middle" font-size="16">New site</text><text class="core-t" x="477.5" y="155" text-anchor="middle" font-size="13">Astro + NestJS</text><text class="core-t" x="477.5" y="175" text-anchor="middle" font-size="13">routes checked</text></g></svg></div></figure></div>
+  </article>
+
+  <section class="section" id="juristica">
+    <h2>Experiment</h2>
+    <div class="exp">
+      <div>
+        <h3>Jurística</h3>
+        <p class="role">Private pilot, lead engineer</p>
+        <p>A legal information assistant for Peru, built as a restricted pilot with no public users. It searches a dataset of 49 legal documents and 10,167 article records, sends up to eight retrieved articles to the model as labelled excerpts, and then checks on the server that every citation in the answer points to one of those excerpts. The check proves the answer cites what was retrieved. It does not prove the legal reasoning is right, and the pilot says so.</p>
+        <ul class="stack"><li>React</li><li>TypeScript</li><li>Cloudflare Workers</li><li>D1</li><li>Vectorize</li><li>OpenAI</li></ul>
+      </div>
+      <figure><div class="diagram" role="img" aria-label="Diagram: question, retrieval of up to eight articles, draft with citations, and a server check that each citation is in the retrieved set."><svg viewBox="0 0 560 150" aria-hidden="true"><g font-size="14"><rect class="box" x="10" y="45" width="110" height="60" rx="8"/><text x="65" y="80" text-anchor="middle">Question</text><path class="line" d="M120 75 L 145 75"/><rect class="box" x="145" y="45" width="125" height="60" rx="8"/><text x="207.5" y="73" text-anchor="middle">Retrieve</text><text class="muted" x="207.5" y="92" text-anchor="middle" font-size="12">up to 8 articles</text><path class="line" d="M270 75 L 295 75"/><rect class="box" x="295" y="45" width="115" height="60" rx="8"/><text x="352.5" y="73" text-anchor="middle">Draft</text><text class="muted" x="352.5" y="92" text-anchor="middle" font-size="12">with citations</text><path class="line" d="M410 75 L 430 75"/><rect class="core" x="430" y="35" width="120" height="80" rx="12"/><text class="core-t" x="490" y="60" text-anchor="middle" font-size="16">Server check</text><text class="core-t" x="490" y="80" text-anchor="middle" font-size="13">citation in the</text><text class="core-t" x="490" y="100" text-anchor="middle" font-size="13">retrieved set?</text></g></svg></div></figure>
+    </div>
+  </section>
 
   <section class="section" id="how">
     <h2>How I work</h2>
     <div class="cols">
-      <div><h3>AI as a team, not a shortcut</h3><p>I build with AI coding agents every day, and I spend my own time on what they cannot judge: what to build, how to structure it and what is safe to ship.</p></div>
-      <div><h3>Quality gates from day one</h3><p>Staging before production, tests that run on every change, secret scanning and dependency rules. Moving fast only works when breaking things is hard.</p></div>
-      <div><h3>The business behind the code</h3><p>Years in marketing engineering taught me acquisition, conversion and attribution. I build features with the funnel in mind.</p></div>
+      <div><h3>AI agents as a team, with gates</h3><p>I run several AI coding agents in parallel, each in its own isolated copy of the code, and I release only a candidate that was validated at its exact revision. My own time goes to what they cannot judge: what to build and what is safe to ship.</p></div>
+      <div><h3>Measure before trusting</h3><p>Evaluation harnesses for AI features, a battery of test personas for the advisor, and a real £1 payment check in production that charges, verifies access and refunds. A passing test has to mean the thing works for a user.</p></div>
+      <div><h3>The business behind the code</h3><p>Years in marketing engineering taught me acquisition, conversion and attribution. I build features with the funnel and the operator in mind, and I say so when the right answer is less AI.</p></div>
     </div>
   </section>
 
@@ -271,7 +248,7 @@
   </section>
 
   <footer id="contact">
-    <h2>Building something? Let us talk.</h2>
+    <h2>Building something with AI? Let us talk.</h2>
     <div class="links">
       <a href="mailto:jpcasadob@gmail.com">jpcasadob@gmail.com</a>
       <a href="https://www.linkedin.com/in/juan-pablo-casado">LinkedIn</a>

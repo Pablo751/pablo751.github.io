@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juan Pablo Casado, AI product builder</title>
+<meta name="description" content="Construyo productos con IA de principio a fin y los mido antes de fiarme de ellos: Travel Smarter, un agente SEO que solo recomienda con pruebas, una plataforma de pedidos de fábrica con visión artificial y más.">
+<link rel="canonical" href="https://pablo751.github.io/es/">
+<link rel="alternate" hreflang="en" href="https://pablo751.github.io/">
+<link rel="alternate" hreflang="es" href="https://pablo751.github.io/es/">
+<meta property="og:title" content="Juan Pablo Casado, AI product builder">
+<meta property="og:description" content="Construyo productos con IA de principio a fin y los mido antes de fiarme de ellos: Travel Smarter, un agente SEO que solo recomienda con pruebas, una plataforma de pedidos de fábrica con visión artificial y más.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#F5F6F8; --ink:#16192A; --cobalt:#2340B5; --slate:#59627A; --rule:#D5D9E2; --tile:#E6EAF5;
+    --display:"Bricolage Grotesque",system-ui,sans-serif; --text:"Source Serif 4",Georgia,serif; }
+  @media (prefers-color-scheme: dark) { :root { --paper:#12141F; --ink:#E9EBF2; --cobalt:#8EA3F5; --slate:#9AA2B8; --rule:#2B3043; --tile:#1C2133; } }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--text); font-size:1.08rem; line-height:1.6; }
+  a { color: inherit; }
+  a:focus-visible { outline:3px solid var(--cobalt); outline-offset:3px; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 20px; }
+  .top { display:flex; justify-content:space-between; align-items:baseline; gap:12px 16px; padding:24px 0; flex-wrap:wrap; }
+  .top .name { font-family:var(--display); font-weight:600; font-size:1.05rem; text-decoration:none; }
+  .top nav { display:flex; gap:20px; font-family:var(--display); font-size:.98rem; flex-wrap:wrap; }
+  .top nav a { text-decoration:none; color:var(--slate); padding:4px 0; }
+  .top nav a:hover { color:var(--cobalt); }
+  .intro { padding:48px 0 24px; max-width:800px; }
+  .intro h1 { font-family:var(--display); font-weight:800; font-size:clamp(2.1rem,5.2vw,3.9rem); line-height:1.03; letter-spacing:-0.02em; margin:0 0 22px; text-wrap:balance; }
+  .intro p { font-size:1.18rem; color:var(--slate); margin:0; max-width:64ch; }
+  .index { list-style:none; margin:36px 0 0; padding:0; border-top:2px solid var(--ink); }
+  .index li { border-bottom:1px solid var(--rule); }
+  .index a { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); align-items:baseline; gap:6px 24px; padding:16px 0 14px; text-decoration:none; }
+  .index .p { font-family:var(--display); font-weight:800; font-size:clamp(1.7rem,4.6vw,3.1rem); line-height:1; letter-spacing:-0.03em; transition:color .2s; }
+  .index .r { font-family:var(--display); font-size:1rem; color:var(--slate); }
+  .index a:hover .p, .index a:focus-visible .p { color:var(--cobalt); }
+  .case { display:grid; grid-template-columns:minmax(0,6fr) minmax(0,5fr); gap:48px; padding:88px 0 16px; align-items:start; scroll-margin-top:12px; }
+  .case h2 { font-family:var(--display); font-weight:800; font-size:clamp(1.9rem,4vw,2.8rem); letter-spacing:-0.02em; line-height:1.02; margin:0 0 6px; }
+  .case .role { font-family:var(--display); color:var(--cobalt); font-size:1rem; margin:0 0 20px; }
+  .case h3 { font-family:var(--display); font-size:.8rem; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--slate); margin:22px 0 6px; }
+  .case p { margin:0 0 10px; }
+  .case ul { margin:0; padding-left:1.1em; }
+  .case li { margin-bottom:6px; }
+  .decision { border-left:3px solid var(--cobalt); padding:2px 0 2px 16px; }
+  .result li { font-weight:600; }
+  .result li.note { font-weight:400; color:var(--slate); }
+  .case ul.stack, .stack { display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 0; padding:0; list-style:none; }
+  .stack li { font-family:var(--display); font-size:.86rem; background:var(--tile); border-radius:4px; padding:3px 9px; margin:0; }
+  .visit { font-family:var(--display); display:inline-block; margin-top:18px; color:var(--cobalt); font-weight:600; }
+  .figs { display:grid; gap:20px; position:sticky; top:20px; }
+  figure { margin:0; }
+  figure img { width:100%; height:auto; display:block; border-radius:10px; border:1px solid var(--rule); }
+  figcaption { font-size:.92rem; color:var(--slate); margin-top:8px; }
+  .diagram { background:var(--tile); border-radius:10px; padding:20px; }
+  @media (max-width: 520px) { .diagram { padding:10px; } }
+  .diagram svg { width:100%; height:auto; display:block; }
+  .diagram text { font-family:"Bricolage Grotesque",system-ui,sans-serif; fill:var(--ink); }
+  .diagram .muted { fill:var(--slate); }
+  .diagram .box { fill:var(--paper); stroke:var(--rule); stroke-width:1.5; }
+  .diagram .core { fill:var(--cobalt); }
+  .diagram .core-t { fill:var(--paper); font-weight:600; }
+  .diagram .bar-muted { fill:var(--slate); opacity:.55; }
+  .diagram .line { stroke:var(--slate); stroke-width:1.5; fill:none; }
+  .section { padding:96px 0 16px; }
+  .section > h2 { font-family:var(--display); font-weight:800; font-size:clamp(1.9rem,4vw,2.8rem); letter-spacing:-0.02em; margin:0 0 28px; line-height:1.02; }
+  .exp { display:grid; grid-template-columns:minmax(0,6fr) minmax(0,5fr); gap:48px; align-items:start; }
+  .exp h3 { font-family:var(--display); font-size:1.5rem; margin:0 0 4px; }
+  .exp .role { font-family:var(--display); color:var(--cobalt); font-size:1rem; margin:0 0 14px; }
+  .cols { display:grid; grid-template-columns:repeat(3,1fr); gap:36px; }
+  .cols h3 { font-family:var(--display); font-size:1.2rem; margin:0 0 8px; }
+  .cols p { margin:0; color:var(--slate); }
+  .timeline { list-style:none; margin:0; padding:0; border-top:1px solid var(--rule); }
+  .timeline li { display:grid; grid-template-columns:150px 1fr; gap:24px; padding:14px 0; border-bottom:1px solid var(--rule); }
+  .timeline .y { font-family:var(--display); color:var(--slate); }
+  .timeline b { font-family:var(--display); font-weight:600; }
+  footer { padding:104px 0 56px; }
+  footer h2 { font-family:var(--display); font-weight:800; font-size:clamp(2rem,6vw,4.2rem); letter-spacing:-0.03em; line-height:1; margin:0 0 24px; text-wrap:balance; }
+  footer .links { display:flex; flex-wrap:wrap; gap:12px 28px; font-family:var(--display); font-size:1.1rem; }
+  footer .links a { color:var(--cobalt); font-weight:600; overflow-wrap:anywhere; }
+  footer small { display:block; margin-top:48px; color:var(--slate); font-size:.9rem; }
+  @media (max-width: 860px) {
+    .case, .exp { grid-template-columns:1fr; gap:24px; }
+    .case { padding-top:64px; }
+    .figs { position:static; }
+    .cols { grid-template-columns:1fr; gap:24px; }
+    .index a { grid-template-columns:1fr; }
+    .timeline li { grid-template-columns:1fr; gap:2px; }
+    .section { padding-top:72px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="#">Juan Pablo Casado</a>
+    <nav aria-label="Contacto">
+      <a href="mailto:jpcasadob@gmail.com">Correo</a>
+      <a href="https://www.linkedin.com/in/juan-pablo-casado">LinkedIn</a>
+      <a href="../Juan_Pablo_Casado_CV.pdf">CV</a>
+      <a href="../" lang="en" hreflang="en">English</a>
+    </nav>
+  </header>
+
+  <section class="intro">
+    <h1>Construyo productos con IA de principio a fin, y los mido antes de fiarme de ellos.</h1>
+    <p>Soy CTO e ingeniero fundador de Travel Smarter y construyo productos con IA para clientes del Reino Unido, Dubái y Chile. Trabajo entre producto, ingeniería e IA aplicada: decido qué construir, lo construyo, lo pongo delante de usuarios y compruebo que funciona. Vivo en Sevilla y trabajo en remoto desde 2018.</p>
+  </section>
+
+  <ol class="index" aria-label="Proyectos">
+    <li><a href="#travel-smarter"><span class="p">Travel Smarter</span><span class="r">Un producto en vivo con suscriptores de pago, y un asesor de IA que rehíce sin el modelo</span></a></li>
+    <li><a href="#seo-agent"><span class="p">Agente SEO</span><span class="r">Un asesor con IA al que se le permite no responder</span></a></li>
+    <li><a href="#master-processor"><span class="p">Master Processor</span><span class="r">Cuatro canales de venta, un proceso de fábrica y visión artificial en el empaquetado</span></a></li>
+    <li><a href="#bella"><span class="p">Bella</span><span class="r">Un asistente cercano a la salud que explica y no diagnostica</span></a></li>
+    <li><a href="#i2b-website"><span class="p">Web de I2B</span><span class="r">Una reconstrucción que conservó lo que la gente seguía encontrando en buscadores</span></a></li>
+  </ol>
+
+  <article class="case" id="travel-smarter">
+    <div class="text">
+      <h2>Travel Smarter</h2>
+      <p class="role">CTO e ingeniero fundador, de 2025 a hoy</p>
+      <h3>El problema</h3>
+      <p>Los viajeros frecuentes pierden estatus y puntos porque las reglas de los programas de fidelización están dispersas y son difíciles de leer. Travel Smarter sigue el estatus y los puntos, compara programas y calcula lo que acredita cada vuelo.</p>
+      <h3>Qué construí</h3>
+      <ul><li>Casi todo el producto: escribí el 94 % del código de la web y la API que está en producción.</li><li>Los cálculos de fidelización, la búsqueda de vuelos, las suscripciones con Stripe y el Smart Advisor.</li><li>Separé el monolito Next.js en una web y una API NestJS en 40 días, con 179 de 179 contratos de API verificados antes de cambiar el tráfico.</li><li>Un piloto de API para empresas con claves por cliente, cuotas y registro de uso, y una beta de iOS en TestFlight.</li></ul>
+      <h3>Una decisión que importó</h3>
+      <p class="decision">El primer Smart Advisor era un agente con LLM: 16 herramientas de solo lectura, 11 controles y una comprobación de evidencia, y llevé su batería de evaluación de 8/15 a 15/15. Aprobaba, pero cada control nuevo existía porque el modelo había encontrado otra forma de equivocarse con una cifra, como contar el gasto con tarjeta como progreso de estatus. Este consejo mueve el dinero y las millas de un socio, así que rehíce el asesor como un recorrido guiado sin llamada al modelo: cada cifra sale de los datos del socio y de las reglas del programa, y una recomendación solo aparece cuando los datos la respaldan.</p>
+      <h3>Resultado</h3>
+      <ul class="result"><li>145 suscriptores de pago en un plan anual de 99 $ y cerca de 2.000 usuarios registrados.</li><li>El asesor guiado supera una batería de 46 perfiles de prueba y 607.771 estados sin ningún hallazgo.</li><li class="note">Señal temprana tras el cambio: el rebote baja un 20 % y las sesiones duran 30 segundos más. No es un test A/B.</li><li>Seleccionada para Plug and Play Travel and Hospitality, Batch 22.</li></ul>
+      <h3>Tecnologías</h3>
+      <ul class="stack"><li>Next.js</li><li>TypeScript</li><li>NestJS</li><li>Supabase</li><li>Stripe</li><li>React Native</li><li>Vercel</li><li>Railway</li></ul>
+      <a class="visit" href="https://travel-smarter.com">Ver travel-smarter.com</a>
+    </div>
+    <div class="figs"><figure><img src="../img/advisor-v1.jpg" alt="Diagrama del primer Smart Advisor: filtro de alcance, selección de modelo, agente con herramientas, controles deterministas, comprobación de evidencia y respuesta en streaming, con evaluación en paralelo." width="1000" height="1250" loading="lazy" decoding="async"><figcaption>Versión 1: un agente con LLM contenido por herramientas, controles y una comprobación de evidencia.</figcaption></figure><figure><img src="../img/advisor-v2.jpg" alt="El Smart Advisor guiado: una previsión de estatus hecha con los datos del socio, con recomendaciones que solo aparecen cuando los datos las respaldan." width="1000" height="1250" loading="lazy" decoding="async"><figcaption>Versión 2: sin modelo en ejecución. Cada mensaje es una plantilla con cifras verificadas.</figcaption></figure></div>
+  </article>
+
+  <article class="case" id="seo-agent">
+    <div class="text">
+      <h2>Agente SEO</h2>
+      <p class="role">Ingeniero de producto para I2B Technologies, Chile</p>
+      <h3>El problema</h3>
+      <p>Las herramientas de IA para SEO tienden a inventar palabras clave y cifras de tráfico. Un equipo de marketing necesita saber qué oportunidades de búsqueda son reales y si los cambios que hizo llegaron de verdad al sitio.</p>
+      <h3>Qué construí</h3>
+      <ul><li>Una consola que se usa en una rutina semanal de SEO para dos marcas de un distribuidor de gas en Colombia.</li><li>Recomendaciones atadas a consultas observadas en Search Console, con las métricas copiadas del origen.</li><li>Edición en un WordPress de pruebas con comprobación en las páginas públicas, y un flujo de pull requests para sitios gestionados en Git.</li><li>Un manual y siete tutoriales en vídeo, para que el equipo lo usara sin mí.</li></ul>
+      <h3>Una decisión que importó</h3>
+      <p class="decision">Diseñé el asesor para que pueda devolver una lista vacía. El modelo solo puede elegir entre la evidencia que le entrega el backend, por identificador: hasta cinco recomendaciones de 25 candidatos observados, y el backend rechaza cualquier referencia que no haya emitido. Las ideas nuevas de palabras clave se muestran aparte, como hipótesis por validar. Un equipo deja de fiarse de una herramienta la primera vez que encuentra una cifra inventada, así que abstenerse tenía que ser una función.</p>
+      <h3>Resultado</h3>
+      <ul class="result"><li>En cinco artículos que el equipo actualizó, las impresiones pasaron de 848 a 2.994 y los clics de 6 a 27 entre dos ventanas de 14 días.</li><li>Las páginas de contenido optimizadas subieron entre un 124 % y un 164 % en clics, 28 días frente a los 28 anteriores.</li><li class="note">La muestra es pequeña y hubo otros cambios a la vez, así que lo presento como una dirección, no como una prueba.</li></ul>
+      <h3>Tecnologías</h3>
+      <ul class="stack"><li>FastAPI</li><li>React</li><li>PostgreSQL</li><li>Docker</li><li>Google Cloud Run</li><li>WordPress</li><li>Search Console</li></ul>
+      
+    </div>
+    <div class="figs"><figure><div class="diagram" role="img" aria-label="Diagrama: las consultas observadas en Search Console y el contenido del sitio son la única evidencia que puede usar el asesor. Devuelve hasta cinco acciones, cada una con su fuente, o una lista vacía si faltan pruebas."><svg viewBox="0 0 560 300" aria-hidden="true"><g font-size="14"><rect class="box" x="10" y="40" width="170" height="56" rx="8"/><text x="95" y="66" text-anchor="middle">Search Console</text><text class="muted" x="95" y="85" text-anchor="middle" font-size="12">consultas observadas</text><rect class="box" x="10" y="200" width="170" height="56" rx="8"/><text x="95" y="226" text-anchor="middle">Contenido del sitio</text><text class="muted" x="95" y="245" text-anchor="middle" font-size="12">páginas y oferta</text><path class="line" d="M180 68 C 215 68, 215 148, 240 148 M180 228 C 215 228, 215 148, 240 148"/><rect class="core" x="240" y="98" width="140" height="100" rx="12"/><text class="core-t" x="310" y="143" text-anchor="middle" font-size="16">Asesor con IA</text><text class="core-t" x="310" y="163" text-anchor="middle" font-size="13">solo IDs de evidencia</text><path class="line" d="M380 148 C 392 148, 392 78, 402 78 M380 148 C 392 148, 392 222, 402 222"/><rect class="box" x="402" y="44" width="154" height="68" rx="8"/><text x="479" y="76" text-anchor="middle">Hasta 5 acciones</text><text class="muted" x="479" y="95" text-anchor="middle" font-size="12">cada una con su fuente</text><rect class="box" x="402" y="188" width="154" height="68" rx="8"/><text x="479" y="220" text-anchor="middle">O una lista vacía</text><text class="muted" x="479" y="239" text-anchor="middle" font-size="12">si faltan pruebas</text></g></svg></div></figure></div>
+  </article>
+
+  <article class="case" id="master-processor">
+    <div class="text">
+      <h2>Master Processor</h2>
+      <p class="role">Arquitecto e ingeniero para Scotspeed, Reino Unido</p>
+      <h3>El problema</h3>
+      <p>Un fabricante de alfombrillas vende a medida en Amazon, eBay, Shopify y Temu. Cada pedido tiene que convertirse en la moqueta, el ribete, los clips y el bordado correctos en la fábrica, y el equipo de empaquetado tiene que encontrar la etiqueta de envío de cada alfombrilla terminada.</p>
+      <h3>Qué construí</h3>
+      <ul><li>Una plataforma que recoge los pedidos de los cuatro canales y los convierte en archivos de fábrica, códigos de barras y subidas de seguimiento.</li><li>Cruce de SKU contra una referencia de 97.510 SKU de Amazon, con reglas propias para cada canal.</li><li>Un emparejador de etiquetas: lee las etiquetas del transportista con un modelo de visión, enlaza cada una con su pedido y la imprime cuando un operario escanea el código de barras.</li><li>Salvaguardas para las actualizaciones masivas del catálogo, después de que un script rutinario informara de éxito mientras dañaba anuncios.</li></ul>
+      <h3>Una decisión que importó</h3>
+      <p class="decision">Para bajar el coste probé un híbrido que leía primero las etiquetas con OCR local. En una tanda real del transportista emparejó 35 de 76 pedidos, frente a 52 de 76 con el modelo de visión. Cada etiqueta sin emparejar es un operario buscando a mano, que cuesta más que la llamada al modelo, así que volví a dejar la visión por defecto y trabajé sobre los fallos desde ahí.</p>
+      <h3>Resultado</h3>
+      <ul class="result"><li>El emparejador casa hoy el 100 % de las etiquetas en el uso diario de la planta.</li><li>La operación gestiona más de 3 M € en ventas anuales y más de 10.000 pedidos al mes.</li><li>Ahorra de 3 a 4 horas de trabajo manual cada día.</li></ul>
+      <h3>Tecnologías</h3>
+      <ul class="stack"><li>TypeScript</li><li>NestJS</li><li>Next.js</li><li>MongoDB</li><li>OpenAI vision</li><li>Railway</li></ul>
+      
+    </div>
+    <div class="figs"><figure><div class="diagram" role="img" aria-label="Diagrama: Amazon, eBay, Shopify y Temu alimentan el Master Processor, que genera archivos de fábrica, códigos de barras, seguimiento y el emparejador de etiquetas."><svg viewBox="0 0 560 360" aria-hidden="true"><g font-size="14"><rect class="box" x="10" y="30" width="130" height="50" rx="8"/><text x="75" y="60" text-anchor="middle">Amazon</text><rect class="box" x="10" y="110" width="130" height="50" rx="8"/><text x="75" y="140" text-anchor="middle">eBay</text><rect class="box" x="10" y="190" width="130" height="50" rx="8"/><text x="75" y="220" text-anchor="middle">Shopify</text><rect class="box" x="10" y="270" width="130" height="50" rx="8"/><text x="75" y="300" text-anchor="middle">Temu</text><path class="line" d="M140 55 C 180 55, 180 175, 210 175 M140 135 C 180 135, 180 175, 210 175 M140 215 C 180 215, 180 175, 210 175 M140 295 C 180 295, 180 175, 210 175"/><rect class="core" x="210" y="95" width="160" height="160" rx="12"/><text class="core-t" x="290" y="150" text-anchor="middle" font-size="16">Master Processor</text><text class="core-t" x="290" y="170" text-anchor="middle" font-size="13">Cruce de SKU</text><text class="core-t" x="290" y="190" text-anchor="middle" font-size="13">Reglas de fábrica</text><text class="core-t" x="290" y="210" text-anchor="middle" font-size="13">Un proceso, 4 canales</text><path class="line" d="M370 175 C 400 175, 400 55, 412 55 M370 175 C 400 175, 400 135, 412 135 M370 175 C 400 175, 400 215, 412 215 M370 175 C 400 175, 400 295, 412 295"/><rect class="box" x="412" y="30" width="144" height="50" rx="8"/><text x="484" y="60" text-anchor="middle">Archivos de fábrica</text><rect class="box" x="412" y="110" width="144" height="50" rx="8"/><text x="484" y="140" text-anchor="middle">Códigos de barras</text><rect class="box" x="412" y="190" width="144" height="50" rx="8"/><text x="484" y="220" text-anchor="middle">Seguimiento</text><rect class="box" x="412" y="270" width="144" height="50" rx="8"/><text x="484" y="300" text-anchor="middle">Emparejador</text></g></svg></div></figure><figure><div class="diagram" role="img" aria-label="Gráfico: el OCR híbrido emparejó 35 de 76 pedidos, el modelo de visión 52 de 76, y la visión en uso diario hoy empareja el 100 %."><svg viewBox="0 0 560 132" aria-hidden="true"><g font-size="14"><text x="0" y="25" font-size="13">OCR híbrido, más barato</text><rect class="bar-muted" x="200" y="8" width="115" height="24" rx="4"/><text x="323" y="25" font-size="13">35 de 76</text><text x="0" y="69" font-size="13">Modelo de visión</text><rect class="bar-muted" x="200" y="52" width="171" height="24" rx="4"/><text x="379" y="69" font-size="13">52 de 76</text><text x="0" y="113" font-size="13">Visión, en uso diario hoy</text><rect class="core" x="200" y="96" width="250" height="24" rx="4"/><text x="458" y="113" font-size="13">100%</text></g></svg></div><figcaption>Pedidos emparejados con su etiqueta de envío. Las dos primeras barras son la misma tanda del transportista.</figcaption></figure></div>
+  </article>
+
+  <article class="case" id="bella">
+    <div class="text">
+      <h2>Bella</h2>
+      <p class="role">Responsable técnico para Brightlily AI, Dubái</p>
+      <h3>El problema</h3>
+      <p>Quien investiga tratamientos estéticos encuentra publicidad, no respuestas. Bella es una guía en español para Perú que explica los tratamientos con claridad y ayuda a encontrar una clínica.</p>
+      <h3>Qué construí</h3>
+      <ul><li>Convertí cuatro maquetas en una beta pública con tres recorridos: usuario, clínica y administración.</li><li>Acceso por correo sin contraseña, un cuestionario inicial de cinco pasos, historial privado de chat y un directorio de clínicas.</li><li>Un portal para que las clínicas gestionen sus contactos, su chatbot y sus campañas, y un área de administración con registro de auditoría.</li></ul>
+      <h3>Una decisión que importó</h3>
+      <p class="decision">Bella habla de tratamientos sobre la cara y el cuerpo de las personas, así que puse el límite en explicar, nunca diagnosticar. El chat con Claude recupera hasta seis fragmentos revisados por pregunta, y cuando no hay una fuente revisada muestra un aviso visible en lugar de responder como si la hubiera. Las fichas del directorio están marcadas como datos de demostración hasta que entren clínicas reales.</p>
+      <h3>Resultado</h3>
+      <ul class="result"><li>Beta pública en beta.bella.pe, con ocho fichas de clínicas de demostración.</li><li>36 de 36 pruebas locales aprobadas en la última revisión.</li></ul>
+      <h3>Tecnologías</h3>
+      <ul class="stack"><li>Next.js</li><li>Cloudflare Workers</li><li>D1</li><li>Drizzle</li><li>Claude</li></ul>
+      <a class="visit" href="https://beta.bella.pe">Ver beta.bella.pe</a>
+    </div>
+    <div class="figs"><figure><img src="../img/bella-hero.jpg" alt="Portada de Bella en español: una guía de tratamientos estéticos." width="800" height="500" loading="lazy" decoding="async"></figure></div>
+  </article>
+
+  <article class="case" id="i2b-website">
+    <div class="text">
+      <h2>Web de I2B</h2>
+      <p class="role">Ingeniero de producto para I2B Technologies, Chile</p>
+      <h3>El problema</h3>
+      <p>I2B necesitaba una web nueva para explicar sus servicios de IA y automatización y dar a los compradores una forma clara de contactar, sin perder las páginas que seguían trayendo visitas desde buscadores.</p>
+      <h3>Qué construí</h3>
+      <ul><li>Reconstruí la web pública en Astro y NestJS: páginas de servicio, casos de estudio, un blog y páginas de aterrizaje para campañas de búsqueda.</li><li>Un lector de blog para artículos gestionados con el agente SEO, que además prepara cambios en esta web como pull requests para revisión.</li></ul>
+      <h3>Una decisión que importó</h3>
+      <p class="decision">Traté las URL antiguas como usuarios, no como restos. Antes de publicar revisé las rutas antiguas una a una: recuperé los artículos históricos que aún existían, redirigí el resto a la página más afín y dejé por escrito los casos en que no quedaba copia. Comprobé 49 correspondencias antiguas y 53 URL del mapa del sitio antes del cambio.</p>
+      <h3>Resultado</h3>
+      <ul class="result"><li>En Search Console, las impresiones suben un 88 % y los clics un 46 %, últimos 28 días frente a los 28 anteriores (comprobado el 25 de noviembre de 2026).</li></ul>
+      <h3>Tecnologías</h3>
+      <ul class="stack"><li>Astro</li><li>TypeScript</li><li>NestJS</li><li>Bitbucket Pipelines</li><li>AWS ECS</li></ul>
+      <a class="visit" href="https://www.i2btech.com">Ver i2btech.com</a>
+    </div>
+    <div class="figs"><figure><div class="diagram" role="img" aria-label="Diagrama: cada URL de la web antigua se recuperó como artículo, se redirigió a la página más afín o se documentó como hueco, antes de publicar la web nueva en Astro y NestJS."><svg viewBox="0 0 560 300" aria-hidden="true"><g font-size="14"><rect class="box" x="10" y="112" width="150" height="76" rx="8"/><text x="85" y="148" text-anchor="middle">Web antigua</text><text class="muted" x="85" y="167" text-anchor="middle" font-size="12">URL antiguas</text><path class="line" d="M160 150 C 185 150, 185 60, 205 60 M160 150 L 205 150 M160 150 C 185 150, 185 240, 205 240"/><rect class="box" x="205" y="30" width="160" height="60" rx="8"/><text x="285" y="58" text-anchor="middle">Artículo recuperado</text><text class="muted" x="285" y="77" text-anchor="middle" font-size="12">la misma URL sigue viva</text><rect class="box" x="205" y="120" width="160" height="60" rx="8"/><text x="285" y="148" text-anchor="middle">Redirección</text><text class="muted" x="285" y="167" text-anchor="middle" font-size="12">a la página más afín</text><rect class="box" x="205" y="210" width="160" height="60" rx="8"/><text x="285" y="238" text-anchor="middle">Sin copia</text><text class="muted" x="285" y="257" text-anchor="middle" font-size="12">hueco documentado</text><path class="line" d="M365 60 C 390 60, 390 150, 405 150 M365 150 L 405 150 M365 240 C 390 240, 390 150, 405 150"/><rect class="core" x="405" y="100" width="145" height="100" rx="12"/><text class="core-t" x="477.5" y="135" text-anchor="middle" font-size="16">Web nueva</text><text class="core-t" x="477.5" y="155" text-anchor="middle" font-size="13">Astro + NestJS</text><text class="core-t" x="477.5" y="175" text-anchor="middle" font-size="13">rutas comprobadas</text></g></svg></div></figure></div>
+  </article>
+
+  <section class="section" id="juristica">
+    <h2>Experimento</h2>
+    <div class="exp">
+      <div>
+        <h3>Jurística</h3>
+        <p class="role">Piloto privado, responsable técnico</p>
+        <p>Un asistente de información jurídica para Perú, hecho como piloto restringido y sin usuarios públicos. Busca en un conjunto de 49 documentos legales y 10.167 registros de artículos, envía al modelo hasta ocho artículos recuperados como extractos etiquetados y después comprueba en el servidor que cada cita de la respuesta apunta a uno de esos extractos. El control demuestra que la respuesta cita lo recuperado. No demuestra que el razonamiento jurídico sea correcto, y el piloto lo dice.</p>
+        <ul class="stack"><li>React</li><li>TypeScript</li><li>Cloudflare Workers</li><li>D1</li><li>Vectorize</li><li>OpenAI</li></ul>
+      </div>
+      <figure><div class="diagram" role="img" aria-label="Diagrama: pregunta, recuperación de hasta ocho artículos, borrador con citas y un control en servidor de que cada cita está entre lo recuperado."><svg viewBox="0 0 560 150" aria-hidden="true"><g font-size="14"><rect class="box" x="10" y="45" width="110" height="60" rx="8"/><text x="65" y="80" text-anchor="middle">Pregunta</text><path class="line" d="M120 75 L 145 75"/><rect class="box" x="145" y="45" width="125" height="60" rx="8"/><text x="207.5" y="73" text-anchor="middle">Recuperar</text><text class="muted" x="207.5" y="92" text-anchor="middle" font-size="12">hasta 8 artículos</text><path class="line" d="M270 75 L 295 75"/><rect class="box" x="295" y="45" width="115" height="60" rx="8"/><text x="352.5" y="73" text-anchor="middle">Borrador</text><text class="muted" x="352.5" y="92" text-anchor="middle" font-size="12">con citas</text><path class="line" d="M410 75 L 430 75"/><rect class="core" x="430" y="35" width="120" height="80" rx="12"/><text class="core-t" x="490" y="60" text-anchor="middle" font-size="16">Control</text><text class="core-t" x="490" y="80" text-anchor="middle" font-size="13">cita dentro de lo</text><text class="core-t" x="490" y="100" text-anchor="middle" font-size="13">recuperado</text></g></svg></div></figure>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <h2>Cómo trabajo</h2>
+    <div class="cols">
+      <div><h3>Agentes de IA como equipo, con controles</h3><p>Dirijo varios agentes de código en paralelo, cada uno en su propia copia aislada del código, y solo publico una versión que se ha validado en su revisión exacta. Mi tiempo va a lo que ellos no pueden juzgar: qué construir y qué es seguro publicar.</p></div>
+      <div><h3>Medir antes de fiarse</h3><p>Baterías de evaluación para las funciones con IA, perfiles de prueba para el asesor y un cobro real de 1 £ en producción que cobra, verifica el acceso y reembolsa. Una prueba en verde tiene que significar que funciona para un usuario.</p></div>
+      <div><h3>El negocio detrás del código</h3><p>Años en ingeniería de marketing me enseñaron captación, conversión y atribución. Construyo pensando en el embudo y en quien opera el sistema, y lo digo cuando la respuesta correcta es menos IA.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="background">
+    <h2>Trayectoria</h2>
+    <ol class="timeline">
+      <li><span class="y">2025 a hoy</span><span><b>Travel Smarter</b>, CTO e ingeniero fundador. Sevilla.</span></li>
+      <li><span class="y">2021 a hoy</span><span><b>Ingeniero de software e IA independiente</b> para clientes del Reino Unido, la UE, Dubái y Chile.</span></li>
+      <li><span class="y">2021 a 2023</span><span><b>Máster en Humanidades Digitales</b>, Universidad de Bolonia.</span></li>
+      <li><span class="y">2017 a 2021</span><span><b>Responsable de contenidos y SEO/SEM</b>, I2B Technologies, Santiago. Coordiné un equipo digital de seis personas.</span></li>
+      <li><span class="y">2009 a 2015</span><span><b>Periodismo y Literatura Hispánica</b>, Pontificia Universidad Católica de Chile.</span></li>
+    </ol>
+  </section>
+
+  <footer id="contact">
+    <h2>¿Construyes algo con IA? Hablemos.</h2>
+    <div class="links">
+      <a href="mailto:jpcasadob@gmail.com">jpcasadob@gmail.com</a>
+      <a href="https://www.linkedin.com/in/juan-pablo-casado">LinkedIn</a>
+      <a href="../Juan_Pablo_Casado_CV.pdf">Descargar CV</a>
+    </div>
+    <small>Español, inglés e italiano. Ciudadano de la UE.</small>
+  </footer>
+</div>
+</body>
+</html>
