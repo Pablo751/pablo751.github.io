@@ -187,6 +187,7 @@ const projects = [
     ],
     stack: ['TypeScript', 'NestJS', 'Next.js', 'MongoDB', 'OpenAI vision', 'Railway'],
     figs: [
+      { img: 'master-processor-app.jpg', w: 1305, h: 300, alt: L('Master Processor dashboard: quick actions to process Amazon, eBay and Shopify orders, and the connection mode of each channel.', 'Panel de Master Processor: acciones rápidas para procesar pedidos de Amazon, eBay y Shopify, y el modo de conexión de cada canal.'), cap: L('The operator\'s dashboard. Each channel connects by API, file upload or both.', 'El panel del operario. Cada canal se conecta por API, por archivo o de las dos formas.') },
       { diagram: 'mp', alt: L('Diagram: Amazon, eBay, Shopify and Temu feed the Master Processor, which produces production files, barcodes, tracking and the label matcher.', 'Diagrama: Amazon, eBay, Shopify y Temu alimentan el Master Processor, que genera archivos de fábrica, códigos de barras, seguimiento y el emparejador de etiquetas.') },
       { diagram: 'labels', alt: L('Chart: hybrid OCR matched 35 of 76 orders, the vision model 52 of 76, and vision in daily use today matches 100%.', 'Gráfico: el OCR híbrido emparejó 35 de 76 pedidos, el modelo de visión 52 de 76, y la visión en uso diario hoy empareja el 100 %.'), cap: L('Orders matched to their shipping label. The first two bars are the same courier batch.', 'Pedidos emparejados con su etiqueta de envío. Las dos primeras barras son la misma tanda del transportista.') },
     ],
@@ -270,6 +271,7 @@ const experiment = {
     'A legal information assistant for Peru, built as a restricted pilot with no public users. It searches a dataset of 49 legal documents and 10,167 article records, sends up to eight retrieved articles to the model as labelled excerpts, and then checks on the server that every citation in the answer points to one of those excerpts. The check proves the answer cites what was retrieved. It does not prove the legal reasoning is right, and the pilot says so.',
     'Un asistente de información jurídica para Perú, hecho como piloto restringido y sin usuarios públicos. Busca en un conjunto de 49 documentos legales y 10.167 registros de artículos, envía al modelo hasta ocho artículos recuperados como extractos etiquetados y después comprueba en el servidor que cada cita de la respuesta apunta a uno de esos extractos. El control demuestra que la respuesta cita lo recuperado. No demuestra que el razonamiento jurídico sea correcto, y el piloto lo dice.'),
   stack: ['React', 'TypeScript', 'Cloudflare Workers', 'D1', 'Vectorize', 'OpenAI'],
+  shotAlt: L('Jurística chat in Spanish answering a question about the divorce process in Peru, with the article cited after each point.', 'Chat de Jurística respondiendo en español a una pregunta sobre el proceso de divorcio en Perú, con el artículo citado tras cada punto.'),
   alt: L('Diagram: question, retrieval of up to eight articles, draft with citations, and a server check that each citation is in the retrieved set.', 'Diagrama: pregunta, recuperación de hasta ocho artículos, borrador con citas y un control en servidor de que cada cita está entre lo recuperado.'),
 };
 
@@ -434,7 +436,8 @@ ${cases}
         <p>${t(experiment.text)}</p>
         <ul class="stack">${experiment.stack.map((s) => `<li>${s}</li>`).join('')}</ul>
       </div>
-      <figure><div class="diagram" role="img" aria-label="${esc(t(experiment.alt))}">${diagrams.jur(g)}</div></figure>
+      <div class="figs" style="position:static"><figure><img src="${base}img/juristica-chat.jpg" alt="${esc(t(experiment.shotAlt))}" width="1400" height="677" loading="lazy" decoding="async"></figure>
+      <figure><div class="diagram" role="img" aria-label="${esc(t(experiment.alt))}">${diagrams.jur(g)}</div></figure></div>
     </div>
   </section>
 
