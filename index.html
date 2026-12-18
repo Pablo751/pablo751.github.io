@@ -113,6 +113,7 @@
 
   <ol class="index" aria-label="Selected work">
     <li><a href="#travel-smarter"><span class="p">Travel Smarter</span><span class="r">A live product with paying subscribers, and an AI advisor I rebuilt without the model</span></a></li>
+    <li><a href="#rag-prototype"><span class="p">Publisher RAG prototype</span><span class="r">A RAG where "almost right" counts as wrong, built evaluation first</span></a></li>
     <li><a href="#seo-agent"><span class="p">SEO agent</span><span class="r">An AI adviser that is allowed to return nothing</span></a></li>
     <li><a href="#master-processor"><span class="p">Master Processor</span><span class="r">Four sales channels, one factory process, and vision on the packing floor</span></a></li>
     <li><a href="#conversawith"><span class="p">Conversawith</span><span class="r">A chatbot platform where no answer is shown until it passes an audit</span></a></li>
@@ -137,6 +138,25 @@
       <a class="visit" href="https://travel-smarter.com">Visit travel-smarter.com</a>
     </div>
     <div class="figs"><figure><img src="img/advisor-v1.jpg" alt="Diagram of the first Smart Advisor: scope filter, model router, tool-calling agent, deterministic guards, grounding check and streamed response, with evaluation alongside." width="1000" height="1250" loading="lazy" decoding="async"><figcaption>Version 1: an LLM agent kept honest by tools, guards and a grounding check.</figcaption></figure><figure><img src="img/advisor-v2.jpg" alt="The guided Smart Advisor: a status forecast built from the member's own data, with recommendations that only appear when the data supports them." width="1000" height="1250" loading="lazy" decoding="async"><figcaption>Version 2: no model at runtime. Each message is a template filled with verified numbers.</figcaption></figure></div>
+  </article>
+
+  <article class="case" id="rag-prototype">
+    <div class="text">
+      <h2>Publisher RAG prototype</h2>
+      <p class="role">Travel Smarter, internal prototype, December 2026</p>
+      <h3>The problem</h3>
+      <p>An assistant that answers loyalty-points questions using only one specialist publisher's articles, and cites every article it uses. In this field an almost-right answer is a wrong answer: a welcome bonus changed last month, status rules change in April, and there are five near-identical articles from different years.</p>
+      <h3>What I built</h3>
+      <ul><li>Hybrid retrieval (semantic plus keyword search) over tens of thousands of articles, with no dedicated vector database: a well-used SQLite index.</li><li>A short "what makes this article different" note per article, so the assistant can tell near-duplicates apart and cite the right one.</li><li>Routing in code: when a question matches a fact already verified, a small model answers it in one step; the large model only handles questions that need reading and reasoning.</li><li>A grounding check in code: every sentence with a figure or a link must appear in the retrieved evidence, or it is held back. Every fact carries its date, and the answer says how old its source is.</li></ul>
+      <h3>A decision that mattered</h3>
+      <p class="decision">I wrote the questions before the system. Before tuning anything, I built 182 evaluation questions, many of them deliberate traps: outdated versions of an offer, near-duplicate articles and questions the publisher simply does not cover, plus a held-out set that development never sees. Every later decision came from that set, not from gut feeling. The most valuable thing I built was not the chat, it was the evaluation set: it lets me change any piece and know whether things got better or worse.</p>
+      <h3>Result</h3>
+      <ul class="result"><li>145 of 150 answerable test questions answered correctly across five test sets.</li><li>Answers with an unsupported claim fell from 13 in 30 to 1 in 30 after the code check.</li><li>Chance that the right article is in the top three went from 51% to 66% with hybrid search.</li><li>Fact questions show their first words in about four seconds at the median. Multi-article questions are slower and are the next thing to improve.</li><li class="note">Internal prototype, not in production.</li></ul>
+      <h3>Stack</h3>
+      <ul class="stack"><li>Python</li><li>SQLite</li><li>Hybrid search</li><li>LLM APIs</li><li>Evals</li></ul>
+      
+    </div>
+    <div class="figs"><figure><img src="img/rag-prototype.jpg" alt="Lessons from a RAG prototype: 182 evaluation questions, recall at three from 51% to 66%, unsupported claims from 13 to 1 in 30, and 145 of 150 answerable questions correct." width="1000" height="1250" loading="lazy" decoding="async"></figure></div>
   </article>
 
   <article class="case" id="seo-agent">

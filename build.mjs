@@ -140,6 +140,32 @@ const projects = [
     ],
   },
   {
+    id: 'rag-prototype', name: L('Publisher RAG prototype', 'Prototipo RAG sobre artículos'),
+    tag: L('A RAG where "almost right" counts as wrong, built evaluation first', 'Un RAG donde "casi bien" cuenta como mal, construido empezando por la evaluación'),
+    role: L('Travel Smarter, internal prototype, December 2026', 'Travel Smarter, prototipo interno, diciembre de 2026'),
+    problem: L(
+      'An assistant that answers loyalty-points questions using only one specialist publisher\'s articles, and cites every article it uses. In this field an almost-right answer is a wrong answer: a welcome bonus changed last month, status rules change in April, and there are five near-identical articles from different years.',
+      'Un asistente que responde preguntas sobre puntos y programas de fidelización usando solo los artículos de un medio especializado, y cita cada artículo que usa. Aquí una respuesta casi correcta es una respuesta incorrecta: un bono de bienvenida cambió el mes pasado, las reglas de estatus cambian en abril y hay cinco artículos casi idénticos de años distintos.'),
+    built: [
+      L('Hybrid retrieval (semantic plus keyword search) over tens of thousands of articles, with no dedicated vector database: a well-used SQLite index.', 'Búsqueda híbrida (semántica y por palabras clave) sobre decenas de miles de artículos, sin base de datos vectorial dedicada: un índice SQLite bien aprovechado.'),
+      L('A short "what makes this article different" note per article, so the assistant can tell near-duplicates apart and cite the right one.', 'Una nota breve por artículo sobre "qué lo diferencia", para que el asistente distinga artículos casi idénticos y cite el correcto.'),
+      L('Routing in code: when a question matches a fact already verified, a small model answers it in one step; the large model only handles questions that need reading and reasoning.', 'Enrutado en código: si la pregunta coincide con un dato ya verificado, un modelo pequeño responde en un paso; el modelo grande solo atiende preguntas que requieren leer y razonar.'),
+      L('A grounding check in code: every sentence with a figure or a link must appear in the retrieved evidence, or it is held back. Every fact carries its date, and the answer says how old its source is.', 'Una verificación en código: cada frase con una cifra o un enlace debe aparecer en la evidencia recuperada, o no se muestra. Cada dato lleva su fecha y la respuesta dice qué antigüedad tiene su fuente.'),
+    ],
+    decision: L(
+      'I wrote the questions before the system. Before tuning anything, I built 182 evaluation questions, many of them deliberate traps: outdated versions of an offer, near-duplicate articles and questions the publisher simply does not cover, plus a held-out set that development never sees. Every later decision came from that set, not from gut feeling. The most valuable thing I built was not the chat, it was the evaluation set: it lets me change any piece and know whether things got better or worse.',
+      'Escribí las preguntas antes que el sistema. Antes de ajustar nada, construí 182 preguntas de evaluación, muchas de ellas trampas deliberadas: versiones antiguas de una oferta, artículos casi idénticos y preguntas que el medio simplemente no cubre, además de un conjunto reservado que el desarrollo nunca ve. Cada decisión posterior salió de ese conjunto, no de la intuición. Lo más valioso que construí no fue el chat, fue el conjunto de evaluación: me permite cambiar cualquier pieza y saber si mejoró o empeoró.'),
+    result: [
+      L('145 of 150 answerable test questions answered correctly across five test sets.', '145 de 150 preguntas de prueba con respuesta contestadas correctamente en cinco conjuntos de prueba.'),
+      L('Answers with an unsupported claim fell from 13 in 30 to 1 in 30 after the code check.', 'Las respuestas con una afirmación sin respaldo bajaron de 13 de 30 a 1 de 30 tras la verificación en código.'),
+      L('Chance that the right article is in the top three went from 51% to 66% with hybrid search.', 'La probabilidad de que el artículo correcto esté entre los tres primeros pasó del 51% al 66% con la búsqueda híbrida.'),
+      L('Fact questions show their first words in about four seconds at the median. Multi-article questions are slower and are the next thing to improve.', 'Las preguntas de datos muestran sus primeras palabras en unos cuatro segundos de mediana. Las que necesitan varios artículos tardan más y son lo siguiente a mejorar.'),
+      L('Internal prototype, not in production.', 'Prototipo interno, no está en producción.'),
+    ],
+    stack: ['Python', 'SQLite', 'Hybrid search', 'LLM APIs', 'Evals'],
+    figs: [{ img: 'rag-prototype.jpg', w: 1000, h: 1250, alt: L('Lessons from a RAG prototype: 182 evaluation questions, recall at three from 51% to 66%, unsupported claims from 13 to 1 in 30, and 145 of 150 answerable questions correct.', 'Lecciones de un prototipo RAG: 182 preguntas de evaluación, recall a tres del 51% al 66%, afirmaciones sin respaldo de 13 a 1 de 30, y 145 de 150 preguntas con respuesta correctas.') }],
+  },
+  {
     id: 'seo-agent', name: L('SEO agent', 'Agente SEO'),
     tag: L('An AI adviser that is allowed to return nothing', 'Un asesor con IA al que se le permite no responder'),
     role: L('Product engineer for I2B Technologies, Chile', 'Ingeniero de producto para I2B Technologies, Chile'),
@@ -366,7 +392,7 @@ function page(lang) {
     f.diagram
       ? `<figure><div class="diagram" role="img" aria-label="${esc(t(f.alt))}">${diagrams[f.diagram](g)}</div>${f.cap ? `<figcaption>${t(f.cap)}</figcaption>` : ''}</figure>`
       : `<figure><img src="${base}img/${f.img}" alt="${esc(t(f.alt))}" width="${f.w}" height="${f.h}" loading="lazy" decoding="async">${f.cap ? `<figcaption>${t(f.cap)}</figcaption>` : ''}</figure>`;
-  const li = (items, cls) => items.map((i) => { const s = t(i); const note = cls === 'result' && /(Not an A\/B test|No es un test A\/B|not as proof|no como una prueba)/.test(s); return `<li${note ? ' class="note"' : ''}>${s}</li>`; }).join('');
+  const li = (items, cls) => items.map((i) => { const s = t(i); const note = cls === 'result' && /(Not an A\/B test|No es un test A\/B|not as proof|no como una prueba|Internal prototype|Prototipo interno)/.test(s); return `<li${note ? ' class="note"' : ''}>${s}</li>`; }).join('');
   const cases = projects.map((p) => `
   <article class="case" id="${p.id}">
     <div class="text">
